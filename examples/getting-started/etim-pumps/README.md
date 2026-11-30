@@ -21,6 +21,15 @@ JAVA_HOME="$PWD/.tools/jdk" PATH="$PWD/.tools/jdk/bin:$PATH" \
   -Dtest=EtimPumpExampleTest -Dsurefire.failIfNoSpecifiedTests=false test
 ```
 
+On Windows, use Java 21 on `PATH` and run this from the repository root in
+PowerShell (the local `.tools/jdk` and `.m2` paths above are optional):
+
+```powershell
+.\mvnw.cmd -pl IFCtoLBD -am `
+  '-Dtest=EtimPumpExampleTest' `
+  '-Dsurefire.failIfNoSpecifiedTests=false' test
+```
+
 The test converts `model.ifc` twice, executes `inventory.rq` and `review.rq`
 against the actual conversion models, and compares the rows with the four
 `expected-*.txt` files. Change the `VALUES ?subtype` line in each query to

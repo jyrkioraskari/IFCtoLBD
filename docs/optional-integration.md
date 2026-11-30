@@ -1,5 +1,7 @@
 # Optional identity, external links, and provenance
 
+Windows PowerShell commands: [run the examples on Windows](windows-powershell.md).
+
 [Documentation home](README.md) · [Existing conversion workflow](quick-start.md)
 
 These source-development features wrap the existing converter. They are optional and are not present in

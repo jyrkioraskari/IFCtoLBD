@@ -1,5 +1,7 @@
 # Traceable graph retrieval
 
+Windows PowerShell commands: [run the examples on Windows](windows-powershell.md).
+
 [Documentation home](README.md) · [Optional identity and links](optional-integration.md)
 
 IFCtoLBD provides a shared, deterministic retrieval service for converted LBD

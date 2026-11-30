@@ -1,5 +1,7 @@
 # Learn IFCtoLBD step by step
 
+Running examples on Windows? See the [PowerShell instructions](windows-powershell.md).
+
 IFCtoLBD converts IFC models into RDF triples using Linked Building Data
 vocabularies. The beginner workflow is tested against the published
 [2.49.0 release](https://github.com/jyrkioraskari/IFCtoLBD/releases/tag/2.49.0).

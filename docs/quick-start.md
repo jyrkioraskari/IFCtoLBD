@@ -1,5 +1,7 @@
 # Your first conversion: Read IFC, then Run
 
+Windows PowerShell commands: [run the examples on Windows](windows-powershell.md).
+
 [Documentation home](README.md) · Next: [use the triples](using-triples.md)
 
 > **Tested release:** This walkthrough is pinned to

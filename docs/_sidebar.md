@@ -7,6 +7,7 @@
 - [6. Java](java_examples.md)
 - [7. AI assistant with MCP](mcp.md)
 - [8. Build and extend](development.md)
+- [Windows PowerShell examples](windows-powershell.md)
 
 - Advanced topics
   - [Property levels 1–3](property-levels.md)

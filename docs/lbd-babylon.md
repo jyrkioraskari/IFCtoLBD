@@ -1,5 +1,7 @@
 # Walk through LBD geometry in LBDBabylon
 
+Windows PowerShell commands: [run the examples on Windows](windows-powershell.md).
+
 [Documentation home](README.md) · [Using the triples](using-triples.md) ·
 [Geometry export options](optional-integration.md#optional-geometry-artifact-formats)
 

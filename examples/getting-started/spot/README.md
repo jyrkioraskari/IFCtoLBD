@@ -20,6 +20,23 @@ java \
   examples/getting-started/building-inventory/model.ifc
 ```
 
+On Windows, run the same example from the repository root in PowerShell:
+
+```powershell
+.\mvnw.cmd -pl IFCtoLBD -am package -DskipTests
+java `
+  -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar `
+  org.linkedbuildingdata.ifc2lbd.IFCtoLBDConverter_CLI `
+  --profile=spot-geometry `
+  --spot-revision=https://example.org/models/two-walls/revision-1 `
+  --spot-asset=https://example.org/assets/two-wall-building `
+  --identifier-policy=STABLE_PROJECT `
+  --project-namespace=https://example.org/projects/two-wall-building/ `
+  --target_file=spot.ttl `
+  --query=examples/getting-started/spot/query.rq `
+  examples/getting-started/building-inventory/model.ifc
+```
+
 The CLI writes `spot.ttl` and prints two `?element` results. The
 [saved query](query.rq) binds `?revision` to the explicit revision IRI above;
 change both values together for another revision. The project namespace keeps

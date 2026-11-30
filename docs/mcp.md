@@ -1,5 +1,7 @@
 # Use IFCtoLBD with an AI assistant through MCP
 
+Windows PowerShell commands: [run the examples on Windows](windows-powershell.md).
+
 [Documentation home](README.md) · Related: [Using the triples](using-triples.md),
 [Development](development.md)
 

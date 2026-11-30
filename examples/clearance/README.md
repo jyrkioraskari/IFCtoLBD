@@ -16,6 +16,15 @@ JAVA_HOME="$PWD/.tools/jdk" PATH="$PWD/.tools/jdk/bin:$PATH" \
   -Dsurefire.failIfNoSpecifiedTests=false test
 ```
 
+On Windows, use Java 21 on `PATH` and run this from the repository root in
+PowerShell (the local `.tools/jdk` and `.m2` paths above are optional):
+
+```powershell
+.\mvnw.cmd -pl IFCtoLBD -am `
+  '-Dtest=SurfaceClearanceTest,SurfaceClearanceIfcExampleTest' `
+  '-Dsurefire.failIfNoSpecifiedTests=false' test
+```
+
 `SurfaceClearanceIfcExampleTest` copies `duct.ifc` and `slab.ifc` into a fresh
 temporary directory, converts them, and loads their meshes through IfcOpenShell.
 It checks the 0.2 m duct-to-slab gap and the `query.rq` row in `expected.txt`.

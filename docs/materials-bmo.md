@@ -1,5 +1,7 @@
 # IFC materials with BMO
 
+Windows PowerShell commands: [run the examples on Windows](windows-powershell.md).
+
 The opt-in `materials-bmo` profile adds IFC material assignments to the normal
 topology and product output. It works with IFC2x3 and IFC4, requires neither
 geometry nor network access, and leaves all existing profiles unchanged.

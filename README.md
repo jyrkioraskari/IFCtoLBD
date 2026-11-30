@@ -22,6 +22,9 @@ introduction below. **New to RDF or SPARQL?** Start with the
 > building inventory, a completeness check, and a revision comparison. The
 > bundle targets development version 2.56.0.
 
+For Windows commands throughout the examples, use the
+[PowerShell guide](docs/windows-powershell.md).
+
 ## What can you do with IFCtoLBD?
 
 - **Convert an IFC model into linked data** with the desktop app and save it as

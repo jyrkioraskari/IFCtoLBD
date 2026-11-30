@@ -17,6 +17,12 @@ Use the converter JAR from a release, or build it once from the repository root:
 ./mvnw -pl IFCtoLBD -am package -DskipTests
 ```
 
+In Windows PowerShell, run the wrapper's `.cmd` file instead:
+
+```powershell
+.\mvnw.cmd -pl IFCtoLBD -am package -DskipTests
+```
+
 Then run one saved configuration from the repository root. Java expands the
 `@...` argument file before the converter starts:
 
@@ -26,17 +32,34 @@ java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar \
   @examples/getting-started/building-inventory/configuration.args
 ```
 
+In PowerShell, quote the Java argument-file path so PowerShell passes the `@`
+to Java:
+
+```powershell
+java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar `
+  org.linkedbuildingdata.ifc2lbd.IFCtoLBDConverter_CLI `
+  '@examples/getting-started/building-inventory/configuration.args'
+```
+
 Open `examples/getting-started/building-inventory/result.txt`. It should match
 `expected.txt`. The generated `output.ttl` remains available if you want to
 inspect the RDF, but the useful result is the short table.
 
 Run the other examples by changing `building-inventory` to
-`data-completeness` or `revision-comparison`. On Windows, put the command on one
-line and use the same `/` paths. To verify a result on macOS or Linux:
+`data-completeness` or `revision-comparison`. Keep the same `/` paths on Windows.
+To verify a result on macOS or Linux:
 
 ```sh
 diff -u examples/getting-started/building-inventory/expected.txt \
   examples/getting-started/building-inventory/result.txt
+```
+
+In PowerShell, compare the two files line by line. No output means they match:
+
+```powershell
+Compare-Object `
+  (Get-Content examples/getting-started/building-inventory/expected.txt) `
+  (Get-Content examples/getting-started/building-inventory/result.txt)
 ```
 
 For optional offline ETIM pump review, follow the

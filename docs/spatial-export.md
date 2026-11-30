@@ -1,5 +1,7 @@
 # Export by space or zone
 
+Windows PowerShell commands: [run the examples on Windows](windows-powershell.md).
+
 Export one RDF graph for each selected IFC space, spatial zone, or grouped zone.
 You need a source build of IFCtoLBD, Java 21, and Python with IfcOpenShell 0.8.5
 available to the converter. Scoped export uses the native IfcOpenShell BRep

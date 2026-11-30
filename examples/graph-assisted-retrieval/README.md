@@ -17,6 +17,13 @@ npm --prefix IFCtoLBD_MCP run build:converter
 node examples/graph-assisted-retrieval/run-evaluation.mjs
 ```
 
+The same commands work in Windows PowerShell from the repository root:
+
+```powershell
+npm.cmd --prefix IFCtoLBD_MCP run build:converter
+node examples/graph-assisted-retrieval/run-evaluation.mjs
+```
+
 Use `--jar /path/to/ifctolbd-converter.jar` to select another build, or
 `--output /path/to/results.json` to retain a machine-readable report. The runner
 requires Java 21 and Node.js 20 or newer. It performs no network requests.

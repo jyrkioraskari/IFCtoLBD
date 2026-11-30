@@ -1,5 +1,7 @@
 # Build, understand, and extend the converter
 
+Windows PowerShell commands: [run the examples on Windows](windows-powershell.md).
+
 [Documentation home](README.md) · Related: [Java](java_examples.md), [Python](python_examples.md)
 
 ## Compile from the repository root

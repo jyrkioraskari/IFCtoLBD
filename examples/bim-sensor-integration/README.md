@@ -12,6 +12,13 @@ Build and run from the repository root:
 java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar examples.BimSensorIntegrationExample
 ```
 
+On Windows, run from the repository root in PowerShell with Java 21 on `PATH`:
+
+```powershell
+.\mvnw.cmd -pl IFCtoLBD -am package -DskipTests
+java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar examples.BimSensorIntegrationExample
+```
+
 The persistent project namespace and unchanged GlobalId retain the meeting-room HVAC terminal IRI after file renaming,
 element reordering, and the added terminal. The example answers “Which modeled HVAC terminals have linked
 temperature sensors, and what are their latest readings?” It also reconverts revision 2 with existing identity mode

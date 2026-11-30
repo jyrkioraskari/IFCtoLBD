@@ -1,5 +1,7 @@
 # Java: embed the converter
 
+Windows PowerShell commands: [run the examples on Windows](windows-powershell.md).
+
 [Documentation home](README.md) · Background: [using triples](using-triples.md)
 
 ## Add the library
@@ -11,6 +13,7 @@ models, so you can query and serialize RDF directly in your application.
 For a reproducible starting point, clone this repository and run `mvn install`
 from its root as described in the [build guide](development.md). This installs
 the current converter and its companion modules into your local Maven repository.
+On Windows, run `.\mvnw.cmd install` in PowerShell from the repository root.
 Then add this dependency to your own Maven project:
 
 ```xml

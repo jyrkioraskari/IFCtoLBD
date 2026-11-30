@@ -1,5 +1,7 @@
 # Python: use the output, then automate conversion
 
+Windows PowerShell commands: [run the examples on Windows](windows-powershell.md).
+
 [Documentation home](README.md) · Background: [using triples](using-triples.md)
 
 ## Native Python converter

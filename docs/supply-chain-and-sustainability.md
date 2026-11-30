@@ -1,5 +1,7 @@
 # Supply-chain and sustainability output
 
+Windows PowerShell commands: [run the examples on Windows](windows-powershell.md).
+
 [Documentation home](README.md) · [Java guide](java_examples.md) · [Development](development.md)
 
 The structured conversion API provides `ConversionProfiles.SUPPLY_CHAIN` and

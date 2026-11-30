@@ -1,5 +1,7 @@
 # Export formats, split files, and ICDD
 
+Windows PowerShell commands: [run the examples on Windows](windows-powershell.md).
+
 [Documentation home](README.md) · [Your first conversion](quick-start.md)
 
 Start with Turtle unless another system requires a different format. The
