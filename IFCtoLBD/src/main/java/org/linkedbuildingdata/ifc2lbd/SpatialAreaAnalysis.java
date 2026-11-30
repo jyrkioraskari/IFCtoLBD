@@ -51,7 +51,8 @@ public final class SpatialAreaAnalysis {
                 if (source == null) throw new IOException("Spatial solid backend is missing from the distribution");
                 Files.copy(source, script, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
             }
-            String python = System.getProperty("ifctolbd.ifcopenshell.python", "python3");
+            String python = pythonExecutable(System.getProperty("os.name", ""),
+                    System.getProperty("ifctolbd.ifcopenshell.python"));
             Process process = new ProcessBuilder(python, script.toString(), ifcFile.toAbsolutePath().toString(),
                     Double.toString(contactToleranceMm))
                     .redirectOutput(output.toFile()).redirectError(error.toFile()).start();
@@ -75,5 +76,10 @@ public final class SpatialAreaAnalysis {
             Files.deleteIfExists(output);
             Files.deleteIfExists(error);
         }
+    }
+
+    static String pythonExecutable(String osName, String configuredPython) {
+        if (configuredPython != null) return configuredPython;
+        return osName.toLowerCase(java.util.Locale.ROOT).contains("win") ? "python" : "python3";
     }
 }

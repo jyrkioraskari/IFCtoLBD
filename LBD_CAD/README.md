@@ -1,5 +1,7 @@
 # LBD CAD
 
+Windows PowerShell commands: [run the examples on Windows](../docs/windows-powershell.md).
+
 An early browser based building model editor whose project file is RDF Turtle. The RDF store is the document: a wall, slab, space, or box has a stable URI, a BOT type, a CAD primitive type, a label, and position and size literals in metres. Meshes are rebuilt from those statements. Unknown triples survive open, edit, and save. Turtle is the editable source of truth; other formats are exports derived from it.
 
 ## Run
@@ -9,6 +11,13 @@ From the repository root:
 ```sh
 npm --prefix LBD_CAD install
 npm --prefix LBD_CAD run dev
+```
+
+**PowerShell:**
+
+```powershell
+npm.cmd --prefix LBD_CAD install
+npm.cmd --prefix LBD_CAD run dev
 ```
 
 Open the Vite URL. Use the Create panel, select a shape in the viewport or model list, edit its properties, then Save Turtle. Click **Door** or **Window** to add one: if a wall is selected or the model has only one wall, it is added immediately; otherwise click a wall in the viewport or model list. Clicking the wall surface places it near the clicked point. Each action adds a door or window, a linked opening, and a `bot:hasSubElement` host link; the wall displays a cutout that follows edits to the new element. New CAD doors have an editable light painted leaf, a contrasting frame, and a visible handle; windows render a pane and frame inside their cutout.

@@ -1,5 +1,7 @@
 # IFCtoLBD Node.js Example
 
+Windows PowerShell commands: [run the examples on Windows](../docs/windows-powershell.md).
+
 This package shows how to call the IFCtoLBD Java converter from Node.js. The `IFCtoLBD.js` wrapper loads the IFCtoLBD and dependency JAR files from `java_libraries/`, starts a JVM through `java-bridge`, converts IFC files, and exposes small JavaScript helper methods.
 
 ## Requirements
@@ -15,6 +17,12 @@ The script first uses `JAVA_HOME` when it is set. If `JAVA_HOME` is not set, it 
 
 ```sh
 npm install
+```
+
+**PowerShell:**
+
+```powershell
+npm.cmd install
 ```
 
 This installs `java-bridge`, which provides prebuilt native binaries for supported platforms. The older `java` package is not used because it does not compile on current Node.js releases.
@@ -46,7 +54,7 @@ In PowerShell:
 cd C:\jo\IFCtoLBD_NodeJS
 Remove-Item -Recurse -Force node_modules
 Remove-Item -Force package-lock.json
-npm install
+npm.cmd install
 ```
 
 If Windows reports `EPERM: operation not permitted`, close editors, terminals, file explorers, Java processes, and antivirus scans that may be holding files under `node_modules`. Then run the delete command again from a new terminal. If it still fails, open the terminal as Administrator and run:
@@ -85,6 +93,12 @@ Run the basic example with the default sample IFC file:
 npm start
 ```
 
+**PowerShell:**
+
+```powershell
+npm.cmd start
+```
+
 The default input is:
 
 ```text
@@ -97,6 +111,12 @@ Run with a specific IFC file:
 node example.js /path/to/model.ifc
 ```
 
+**PowerShell:**
+
+```powershell
+node example.js C:\path\to\model.ifc
+```
+
 The output is a list of RDF subjects from the converted model.
 
 Run the additional examples:
@@ -105,6 +125,14 @@ Run the additional examples:
 npm run example1
 npm run example2
 npm run example3
+```
+
+**PowerShell:**
+
+```powershell
+npm.cmd run example1
+npm.cmd run example2
+npm.cmd run example3
 ```
 
 `example1.js` sets a custom base URI and prints a subject count. `example2.js` shows direct access to the converted Jena model and prints the first subjects. `example3.js` serializes the converted Duplex model to Turtle, loads it into an in-memory RDF store, and queries it with Comunica.
@@ -152,6 +180,12 @@ Useful methods:
 npm run example3
 ```
 
+**PowerShell:**
+
+```powershell
+npm.cmd run example3
+```
+
 The example:
 
 - Converts the default Duplex IFC file with `IFCtoLBD`.
@@ -166,6 +200,12 @@ The example:
 npm test
 ```
 
+**PowerShell:**
+
+```powershell
+npm.cmd test
+```
+
 The test currently checks that the wrapper and example files are valid JavaScript syntax.
 
 ## Java And Classpath
@@ -177,6 +217,13 @@ If Java is installed outside the repository-local JDK, set `JAVA_HOME` before ru
 ```sh
 export JAVA_HOME=/path/to/jdk
 npm start
+```
+
+**PowerShell:**
+
+```powershell
+$env:JAVA_HOME = 'C:\path\to\jdk'
+npm.cmd start
 ```
 
 The wrapper also sets `java.io.tmpdir` with a trailing path separator. By default it creates a per-process temp directory under the operating system temp directory. This avoids temporary-file path issues in the IFC conversion step and prevents separate example runs from writing to the same converter temp file.

@@ -1,5 +1,7 @@
 # IFCtoLBD MCP Server
 
+Windows PowerShell commands: [run the examples on Windows](../docs/windows-powershell.md).
+
 This folder contains a Model Context Protocol (MCP) stdio server that exposes the IFCtoLBD Java converter as tools for MCP clients.
 
 The server uses `java-bridge` with one shaded converter distribution. It does not scan loose JAR directories.
@@ -26,6 +28,14 @@ npm install
 npm run build:converter
 ```
 
+**PowerShell:**
+
+```powershell
+cd IFCtoLBD_MCP
+npm.cmd install
+npm.cmd run build:converter
+```
+
 This matters for Windows: `java-bridge` uses a native optional package such as `java-bridge-win32-x64-msvc`. A `node_modules` directory copied from Linux will not contain that Windows package.
 
 ## Run
@@ -38,6 +48,16 @@ npm run check
 npm start
 ```
 
+**PowerShell:**
+
+```powershell
+cd IFCtoLBD_MCP
+npm.cmd install
+npm.cmd run build:converter
+npm.cmd run check
+npm.cmd start
+```
+
 ## Demo App
 
 Run the demo MCP client:
@@ -46,6 +66,14 @@ Run the demo MCP client:
 cd IFCtoLBD_MCP
 npm install
 npm run demo
+```
+
+**PowerShell:**
+
+```powershell
+cd IFCtoLBD_MCP
+npm.cmd install
+npm.cmd run demo
 ```
 
 The demo app sends the JSON-RPC request stream in `demo/demo-input.jsonl` to `src/server.js` over stdio, renders the MCP responses with `demo/print-demo-results.js`, lists tools, summarizes the bundled `Duplex_A.ifc`, runs a small SPARQL query, and writes Turtle output to:

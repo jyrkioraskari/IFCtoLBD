@@ -1,5 +1,7 @@
 # LBD Babylon Viewer
 
+Windows PowerShell commands: [run the examples on Windows](../docs/windows-powershell.md).
+
 Browser-local LBD viewer for Turtle produced by this repository. It keeps RDF terms in an N3 RDF/JS store, renders the geometry IFCtoLBD actually emits, and links every rendered mesh back to the originating element URI.
 
 ## Run
@@ -11,6 +13,15 @@ npm ci
 npm run dev
 npm run build
 npm test
+```
+
+**PowerShell:**
+
+```powershell
+npm.cmd ci
+npm.cmd run dev
+npm.cmd run build
+npm.cmd test
 ```
 
 Open the local Vite URL, choose **Upload LBD Turtle file**, or drop a `.ttl` file on the viewport.

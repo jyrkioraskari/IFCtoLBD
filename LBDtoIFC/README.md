@@ -1,5 +1,7 @@
 # LBDtoIFC
 
+Windows PowerShell commands: [run the examples on Windows](../docs/windows-powershell.md).
+
 `LBDtoIFC` reconstructs an IFC4 STEP model from Linked Building Data (RDF). It
 is a standalone Java 21/Maven project and is intentionally not part of the root
 IFCtoLBD reactor.
@@ -51,6 +53,15 @@ From the repository root:
 ./mvnw -f LBDtoIFC/pom.xml test
 ./mvnw -f LBDtoIFC/pom.xml package
 java -jar LBDtoIFC/target/lbd-to-ifc-0.1.0-SNAPSHOT-all.jar \
+  input.ttl output.ifc
+```
+
+**PowerShell:**
+
+```powershell
+.\mvnw.cmd -f LBDtoIFC/pom.xml test
+.\mvnw.cmd -f LBDtoIFC/pom.xml package
+java -jar LBDtoIFC/target/lbd-to-ifc-0.1.0-SNAPSHOT-all.jar `
   input.ttl output.ifc
 ```
 

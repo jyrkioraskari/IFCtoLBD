@@ -1,6 +1,10 @@
 
 ## IFCtoLBD Python Implementation
 
+On Windows, follow the current [Python setup and runnable example](../docs/python_examples.md)
+in PowerShell. The [PowerShell guide](../docs/windows-powershell.md) covers
+Java and Python commands, classpath paths, and environment variables.
+
 The example source code can be found in the IFCtoLBD_Python subfolder
 
 

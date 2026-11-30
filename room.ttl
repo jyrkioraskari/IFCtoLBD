@@ -1,0 +1,588 @@
+PREFIX beo:      <https://pi.pauwel.be/voc/buildingelement#>
+PREFIX bot:      <https://w3id.org/bot#>
+PREFIX evidence: <https://w3id.org/ifctolbd/evidence#>
+PREFIX fog:      <https://w3id.org/fog#>
+PREFIX furn:     <http://pi.pauwel.be/voc/furniture#>
+PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
+PREFIX ifc:      <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/RC1/OWL#>
+PREFIX ifctolbd: <https://w3id.org/ifctolbd/mapping#>
+PREFIX inst:     <https://lbd.example.com/>
+PREFIX lbd:      <https://linkedbuildingdata.org/LBD#>
+PREFIX mep:      <http://pi.pauwel.be/voc/distributionelement#>
+PREFIX omg:      <https://w3id.org/omg#>
+PREFIX owl:      <http://www.w3.org/2002/07/owl#>
+PREFIX props:    <http://lbd.arch.rwth-aachen.de/props#>
+PREFIX qudt:     <http://qudt.org/schema/qudt/>
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX unit:     <http://qudt.org/vocab/unit/>
+PREFIX unitmeta: <https://w3id.org/ifctolbd/unit#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+
+inst:furniture_6a860f9c-9015-4483-9ab3-485099f237f8_geometry
+        rdf:type                        geo:Geometry;
+        geo:asWKT                       "<https://lbd.example.com/ifc-local> MULTIPOINT Z((3.9994999999999994 1.0 1.0), (4.499499999999999 1.5 1.5))"^^geo:wktLiteral;
+        <https://lbd.org/#asMTL>        "newmtl DefaultMaterial\nKa 0.700000 0.700000 0.700000\nKd 0.700000 0.700000 0.700000\nKs 0.000000 0.000000 0.000000\nd 1.000000\nillum 2\n\n";
+        <https://lbd.org/#asMTL_alpha>  "1.0"^^xsd:double;
+        <https://lbd.org/#asMTL_ka>     "#b3b3b3";
+        <https://lbd.org/#asMTL_kd>     "#b3b3b3";
+        <https://lbd.org/#asMTL_ks>     "#000000";
+        fog:asObj_v3.0-obj              "diAzLjk5OTQ5OTk5OTk5OTk5OTQgMS4wIDEuMAp2IDMuOTk5NDk5OTk5OTk5OTk5NCAxLjAgMS41CnYgNC40OTk0OTk5OTk5OTk5OTkgMS4wIDEuNQp2IDQuNDk5NDk5OTk5OTk5OTk5IDEuMCAxLjAKdiA0LjQ5OTQ5OTk5OTk5OTk5OSAxLjUgMS41CnYgNC40OTk0OTk5OTk5OTk5OTkgMS41IDEuMAp2IDMuOTk5NDk5OTk5OTk5OTk5NCAxLjUgMS41CnYgMy45OTk0OTk5OTk5OTk5OTk0IDEuNSAxLjAKZiAyIDEgNApmIDMgMiA0CmYgMyA0IDYKZiA1IDMgNgpmIDUgNiA4CmYgNyA1IDgKZiA3IDggMQpmIDIgNyAxCmYgNCAxIDYKZiAxIDggNgpmIDUgMiAzCmYgNSA3IDIK"^^<https://www.w3.org/2001/XMLSchema#base64Binary>;
+        <https://w3id.org/ifctolbd/geometry#coordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#coordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#lengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#mapConversionApplied>
+                false;
+        <https://w3id.org/ifctolbd/geometry#objCoordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#objCoordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#objLengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#objUnitToMetres>
+                "1.0"^^xsd:double;
+        <https://w3id.org/ifctolbd/geometry#objectPlacementsApplied>
+                true;
+        <https://w3id.org/ifctolbd/geometry#unitToMetres>
+                "1.0"^^xsd:double;
+        <https://w3id.org/ifctolbd/geometry#wktCoordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#wktCoordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#wktLengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#wktUnitToMetres>
+                "1.0"^^xsd:double .
+
+<urn:ifctolbd:spatial-match:804d6413dcc2d0e8864593ffa057c6caeb3394e0a7206e8ba2741ebdb8031dab>
+        rdf:type                   evidence:GeometricMembership;
+        evidence:area              inst:space_24fa89a6-80e7-4b43-8910-1ae1c395b771;
+        evidence:classification    "INSIDE";
+        evidence:contactToleranceMetres
+                "0.001"^^xsd:double;
+        evidence:derivationMethod  "IfcOpenShell native BRep 0.8.5";
+        evidence:element           inst:furniture_4586fd34-0404-4001-a7fc-dfbf7af2dc8e .
+
+<urn:ifctolbd:spatial-match:d56dcb49e581dfb04c7cf6fac54a0a747b8cf9cfa057f9f1a520959ab8fc58e1>
+        rdf:type                   evidence:GeometricMembership;
+        evidence:area              inst:space_24fa89a6-80e7-4b43-8910-1ae1c395b771;
+        evidence:classification    "TOUCHING";
+        evidence:contactToleranceMetres
+                "0.001"^^xsd:double;
+        evidence:derivationMethod  "IfcOpenShell native BRep 0.8.5";
+        evidence:distanceMetres    "0.0"^^xsd:double;
+        evidence:distanceUnit      unit:M;
+        evidence:element           inst:furniture_75daf68b-b6fc-45be-929b-7e9f1a787a29 .
+
+inst:space_24fa89a6-80e7-4b43-8910-1ae1c395b771
+        rdf:type                   bot:Space;
+        rdfs:label                 "Room";
+        props:globalIdIfcRoot_attribute_simple
+                "0a_eccWETBGuaG6k73bRTn";
+        lbd:containsInBoundingBox  inst:furniture_55fea4ed-50b5-4a7a-994e-c5e4606679fe , inst:furniture_4586fd34-0404-4001-a7fc-dfbf7af2dc8e;
+        bot:adjacentElement        inst:furniture_75daf68b-b6fc-45be-929b-7e9f1a787a29 , inst:furniture_91dbffd1-a726-4643-8b24-fa7af4bc9e80 , inst:furniture_7266178c-0829-4d70-9650-cc6692c8d178;
+        bot:containsElement        inst:furniture_55fea4ed-50b5-4a7a-994e-c5e4606679fe , inst:furniture_4586fd34-0404-4001-a7fc-dfbf7af2dc8e;
+        bot:intersectingElement    inst:ductsegment_4309e473-c658-4879-9ccc-589b10cfa58e , inst:furniture_6a860f9c-9015-4483-9ab3-485099f237f8 , inst:wall_c198611e-113c-4a80-a0d3-a84b8a9cd729;
+        evidence:hasGeometricMembership
+                <urn:ifctolbd:spatial-match:bfc0b18f3f3b36852f0dcc654ec46efa550ddd5b813adc02355b330905f07f2a> , <urn:ifctolbd:spatial-match:f9d96df6ea09266261edb9e215f05ece3bec277a2d037c1b39817ac8348a38dc> , <urn:ifctolbd:spatial-match:9e9c8f5270ff27f90b6b7c32042ed11adffa2e20bf699362f5cd2d95ed900b98> , <urn:ifctolbd:spatial-match:fc8f9c314be0ce0caec0be8396e8e42c6a3c1c1fb2388a6fb8c3eea34afdead4> , <urn:ifctolbd:spatial-match:1394c750c6f518c0fe6ba56e2f4f3ce8b8e6b100a80e70a09d262f05c40484a4> , <urn:ifctolbd:spatial-match:d56dcb49e581dfb04c7cf6fac54a0a747b8cf9cfa057f9f1a520959ab8fc58e1> , <urn:ifctolbd:spatial-match:adc0876a34112ce7a5102eb58c6646e40fa54831ee0be414641846349373a099> , <urn:ifctolbd:spatial-match:804d6413dcc2d0e8864593ffa057c6caeb3394e0a7206e8ba2741ebdb8031dab> , <urn:ifctolbd:spatial-match:e70646b470584a020e44c253c08717f52d8b1997bac171123a1451c90be3b7ba>;
+        omg:hasGeometry            inst:space_24fa89a6-80e7-4b43-8910-1ae1c395b771_geometry .
+
+inst:furniture_75daf68b-b6fc-45be-929b-7e9f1a787a29_geometry
+        rdf:type                        geo:Geometry;
+        geo:asWKT                       "<https://lbd.example.com/ifc-local> MULTIPOINT Z((4.0 4.0 3.0), (4.5 4.5 3.5))"^^geo:wktLiteral;
+        <https://lbd.org/#asMTL>        "newmtl DefaultMaterial\nKa 0.700000 0.700000 0.700000\nKd 0.700000 0.700000 0.700000\nKs 0.000000 0.000000 0.000000\nd 1.000000\nillum 2\n\n";
+        <https://lbd.org/#asMTL_alpha>  "1.0"^^xsd:double;
+        <https://lbd.org/#asMTL_ka>     "#b3b3b3";
+        <https://lbd.org/#asMTL_kd>     "#b3b3b3";
+        <https://lbd.org/#asMTL_ks>     "#000000";
+        fog:asObj_v3.0-obj              "diA0LjAgNC4wIDMuMAp2IDQuMCA0LjAgMy41CnYgNC41IDQuMCAzLjUKdiA0LjUgNC4wIDMuMAp2IDQuNSA0LjUgMy41CnYgNC41IDQuNSAzLjAKdiA0LjAgNC41IDMuNQp2IDQuMCA0LjUgMy4wCmYgMiAxIDQKZiAzIDIgNApmIDMgNCA2CmYgNSAzIDYKZiA1IDYgOApmIDcgNSA4CmYgNyA4IDEKZiAyIDcgMQpmIDQgMSA2CmYgMSA4IDYKZiA1IDIgMwpmIDUgNyAyCg=="^^<https://www.w3.org/2001/XMLSchema#base64Binary>;
+        <https://w3id.org/ifctolbd/geometry#coordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#coordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#lengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#mapConversionApplied>
+                false;
+        <https://w3id.org/ifctolbd/geometry#objCoordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#objCoordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#objLengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#objUnitToMetres>
+                "1.0"^^xsd:double;
+        <https://w3id.org/ifctolbd/geometry#objectPlacementsApplied>
+                true;
+        <https://w3id.org/ifctolbd/geometry#unitToMetres>
+                "1.0"^^xsd:double;
+        <https://w3id.org/ifctolbd/geometry#wktCoordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#wktCoordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#wktLengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#wktUnitToMetres>
+                "1.0"^^xsd:double .
+
+<urn:ifctolbd:spatial-match:bfc0b18f3f3b36852f0dcc654ec46efa550ddd5b813adc02355b330905f07f2a>
+        rdf:type                   evidence:GeometricMembership;
+        evidence:area              inst:space_24fa89a6-80e7-4b43-8910-1ae1c395b771;
+        evidence:classification    "TOUCHING";
+        evidence:contactToleranceMetres
+                "0.001"^^xsd:double;
+        evidence:derivationMethod  "IfcOpenShell native BRep 0.8.5";
+        evidence:distanceMetres    "0.0"^^xsd:double;
+        evidence:distanceUnit      unit:M;
+        evidence:element           inst:furniture_91dbffd1-a726-4643-8b24-fa7af4bc9e80 .
+
+inst:furniture_6a860f9c-9015-4483-9ab3-485099f237f8
+        rdf:type         furn:Furniture , bot:Element;
+        rdfs:label       "Small overlap A";
+        props:globalIdIfcRoot_attribute_simple
+                "1gXW_Sa1L4WvgpI52PyZVu";
+        omg:hasGeometry  inst:furniture_6a860f9c-9015-4483-9ab3-485099f237f8_geometry .
+
+inst:furniture_55fea4ed-50b5-4a7a-994e-c5e4606679fe
+        rdf:type         furn:Furniture , bot:Element;
+        rdfs:label       "Declared B, in A";
+        props:globalIdIfcRoot_attribute_simple
+                "1L$gJjKBLAUfbEnUHWPdd_";
+        omg:hasGeometry  inst:furniture_55fea4ed-50b5-4a7a-994e-c5e4606679fe_geometry .
+
+inst:furniture_75daf68b-b6fc-45be-929b-7e9f1a787a29
+        rdf:type         furn:Furniture , bot:Element;
+        rdfs:label       "Point contact A";
+        props:globalIdIfcRoot_attribute_simple
+                "1rslQBjln5lfARVfyQU7ef";
+        omg:hasGeometry  inst:furniture_75daf68b-b6fc-45be-929b-7e9f1a787a29_geometry .
+
+inst:furniture_d45f84a4-e178-4625-afe1-f797ad54b4f5
+        rdf:type         furn:Furniture , bot:Element;
+        rdfs:label       "Near gap A";
+        props:globalIdIfcRoot_attribute_simple
+                "3KNuIauNX69Q$XzvUjLBJr";
+        omg:hasGeometry  inst:furniture_d45f84a4-e178-4625-afe1-f797ad54b4f5_geometry .
+
+<urn:ifctolbd:spatial-match:adc0876a34112ce7a5102eb58c6646e40fa54831ee0be414641846349373a099>
+        rdf:type                   evidence:GeometricMembership;
+        evidence:area              inst:space_24fa89a6-80e7-4b43-8910-1ae1c395b771;
+        evidence:classification    "CROSSING";
+        evidence:contactToleranceMetres
+                "0.001"^^xsd:double;
+        evidence:derivationMethod  "IfcOpenShell native BRep 0.8.5";
+        evidence:element           inst:ductsegment_4309e473-c658-4879-9ccc-589b10cfa58e;
+        evidence:overlapFraction   "0.5000000000000001"^^xsd:double .
+
+inst:space_24fa89a6-80e7-4b43-8910-1ae1c395b771_geometry
+        rdf:type                        geo:Geometry;
+        geo:asWKT                       "<https://lbd.example.com/ifc-local> MULTIPOINT Z((0.0 0.0 0.0), (4.0 4.0 3.0))"^^geo:wktLiteral;
+        <https://lbd.org/#asMTL>        "newmtl IfcSpace\nKa 0.650000 0.750000 0.800000\nKd 0.650000 0.750000 0.800000\nKs 0.000000 0.000000 0.000000\nd 0.200000\nillum 2\n\n";
+        <https://lbd.org/#asMTL_alpha>  "0.19999999999999996"^^xsd:double;
+        <https://lbd.org/#asMTL_ka>     "#a6bfcc";
+        <https://lbd.org/#asMTL_kd>     "#a6bfcc";
+        <https://lbd.org/#asMTL_ks>     "#000000";
+        fog:asObj_v3.0-obj              "diAwLjAgMC4wIDAuMAp2IDAuMCAwLjAgMy4wCnYgNC4wIDAuMCAzLjAKdiA0LjAgMC4wIDAuMAp2IDQuMCA0LjAgMy4wCnYgNC4wIDQuMCAwLjAKdiAwLjAgNC4wIDMuMAp2IDAuMCA0LjAgMC4wCmYgMiAxIDQKZiAzIDIgNApmIDMgNCA2CmYgNSAzIDYKZiA1IDYgOApmIDcgNSA4CmYgNyA4IDEKZiAyIDcgMQpmIDQgMSA2CmYgMSA4IDYKZiA1IDIgMwpmIDUgNyAyCg=="^^<https://www.w3.org/2001/XMLSchema#base64Binary>;
+        <https://w3id.org/ifctolbd/geometry#coordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#coordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#lengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#mapConversionApplied>
+                false;
+        <https://w3id.org/ifctolbd/geometry#objCoordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#objCoordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#objLengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#objUnitToMetres>
+                "1.0"^^xsd:double;
+        <https://w3id.org/ifctolbd/geometry#objectPlacementsApplied>
+                true;
+        <https://w3id.org/ifctolbd/geometry#unitToMetres>
+                "1.0"^^xsd:double;
+        <https://w3id.org/ifctolbd/geometry#wktCoordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#wktCoordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#wktLengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#wktUnitToMetres>
+                "1.0"^^xsd:double .
+
+inst:furniture_7266178c-0829-4d70-9650-cc6692c8d178
+        rdf:type         furn:Furniture , bot:Element;
+        rdfs:label       "Face contact A";
+        props:globalIdIfcRoot_attribute_simple
+                "1oPXUC22bDS9PGp6QIoD5u";
+        omg:hasGeometry  inst:furniture_7266178c-0829-4d70-9650-cc6692c8d178_geometry .
+
+inst:furniture_4586fd34-0404-4001-a7fc-dfbf7af2dc8e
+        rdf:type                      furn:Furniture , bot:Element;
+        rdfs:label                    "Inside A";
+        props:fireRating_property_simple
+                "EI30";
+        props:globalIdIfcRoot_attribute_simple
+                "15Xlqq10H00QVytxzwyjoE";
+        props:length_property_simple  2.5;
+        props:nominalLoad_property_simple
+                12.5;
+        omg:hasGeometry               inst:furniture_4586fd34-0404-4001-a7fc-dfbf7af2dc8e_geometry .
+
+inst:furniture_91dbffd1-a726-4643-8b24-fa7af4bc9e80_geometry
+        rdf:type                        geo:Geometry;
+        geo:asWKT                       "<https://lbd.example.com/ifc-local> MULTIPOINT Z((4.0 4.0 1.0), (4.5 4.5 1.5))"^^geo:wktLiteral;
+        <https://lbd.org/#asMTL>        "newmtl DefaultMaterial\nKa 0.700000 0.700000 0.700000\nKd 0.700000 0.700000 0.700000\nKs 0.000000 0.000000 0.000000\nd 1.000000\nillum 2\n\n";
+        <https://lbd.org/#asMTL_alpha>  "1.0"^^xsd:double;
+        <https://lbd.org/#asMTL_ka>     "#b3b3b3";
+        <https://lbd.org/#asMTL_kd>     "#b3b3b3";
+        <https://lbd.org/#asMTL_ks>     "#000000";
+        fog:asObj_v3.0-obj              "diA0LjAgNC4wIDEuMAp2IDQuMCA0LjAgMS41CnYgNC41IDQuMCAxLjUKdiA0LjUgNC4wIDEuMAp2IDQuNSA0LjUgMS41CnYgNC41IDQuNSAxLjAKdiA0LjAgNC41IDEuNQp2IDQuMCA0LjUgMS4wCmYgMiAxIDQKZiAzIDIgNApmIDMgNCA2CmYgNSAzIDYKZiA1IDYgOApmIDcgNSA4CmYgNyA4IDEKZiAyIDcgMQpmIDQgMSA2CmYgMSA4IDYKZiA1IDIgMwpmIDUgNyAyCg=="^^<https://www.w3.org/2001/XMLSchema#base64Binary>;
+        <https://w3id.org/ifctolbd/geometry#coordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#coordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#lengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#mapConversionApplied>
+                false;
+        <https://w3id.org/ifctolbd/geometry#objCoordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#objCoordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#objLengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#objUnitToMetres>
+                "1.0"^^xsd:double;
+        <https://w3id.org/ifctolbd/geometry#objectPlacementsApplied>
+                true;
+        <https://w3id.org/ifctolbd/geometry#unitToMetres>
+                "1.0"^^xsd:double;
+        <https://w3id.org/ifctolbd/geometry#wktCoordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#wktCoordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#wktLengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#wktUnitToMetres>
+                "1.0"^^xsd:double .
+
+inst:furniture_d45f84a4-e178-4625-afe1-f797ad54b4f5_geometry
+        rdf:type                        geo:Geometry;
+        geo:asWKT                       "<https://lbd.example.com/ifc-local> MULTIPOINT Z((4.0005 1.0 1.0), (4.5005 1.5 1.5))"^^geo:wktLiteral;
+        <https://lbd.org/#asMTL>        "newmtl DefaultMaterial\nKa 0.700000 0.700000 0.700000\nKd 0.700000 0.700000 0.700000\nKs 0.000000 0.000000 0.000000\nd 1.000000\nillum 2\n\n";
+        <https://lbd.org/#asMTL_alpha>  "1.0"^^xsd:double;
+        <https://lbd.org/#asMTL_ka>     "#b3b3b3";
+        <https://lbd.org/#asMTL_kd>     "#b3b3b3";
+        <https://lbd.org/#asMTL_ks>     "#000000";
+        fog:asObj_v3.0-obj              "diA0LjAwMDUgMS4wIDEuMAp2IDQuMDAwNSAxLjAgMS41CnYgNC41MDA1IDEuMCAxLjUKdiA0LjUwMDUgMS4wIDEuMAp2IDQuNTAwNSAxLjUgMS41CnYgNC41MDA1IDEuNSAxLjAKdiA0LjAwMDUgMS41IDEuNQp2IDQuMDAwNSAxLjUgMS4wCmYgMiAxIDQKZiAzIDIgNApmIDMgNCA2CmYgNSAzIDYKZiA1IDYgOApmIDcgNSA4CmYgNyA4IDEKZiAyIDcgMQpmIDQgMSA2CmYgMSA4IDYKZiA1IDIgMwpmIDUgNyAyCg=="^^<https://www.w3.org/2001/XMLSchema#base64Binary>;
+        <https://w3id.org/ifctolbd/geometry#coordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#coordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#lengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#mapConversionApplied>
+                false;
+        <https://w3id.org/ifctolbd/geometry#objCoordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#objCoordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#objLengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#objUnitToMetres>
+                "1.0"^^xsd:double;
+        <https://w3id.org/ifctolbd/geometry#objectPlacementsApplied>
+                true;
+        <https://w3id.org/ifctolbd/geometry#unitToMetres>
+                "1.0"^^xsd:double;
+        <https://w3id.org/ifctolbd/geometry#wktCoordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#wktCoordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#wktLengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#wktUnitToMetres>
+                "1.0"^^xsd:double .
+
+<urn:ifctolbd:spatial-match:e70646b470584a020e44c253c08717f52d8b1997bac171123a1451c90be3b7ba>
+        rdf:type                   evidence:GeometricMembership;
+        evidence:area              inst:space_24fa89a6-80e7-4b43-8910-1ae1c395b771;
+        evidence:classification    "TOUCHING";
+        evidence:contactToleranceMetres
+                "0.001"^^xsd:double;
+        evidence:derivationMethod  "IfcOpenShell native BRep 0.8.5";
+        evidence:distanceMetres    "0.0"^^xsd:double;
+        evidence:distanceUnit      unit:M;
+        evidence:element           inst:furniture_7266178c-0829-4d70-9650-cc6692c8d178 .
+
+inst:building_64aac55e-9960-4b6c-bbb3-c045917700c2
+        rdf:type       bot:Building;
+        rdfs:label     "Building";
+        props:globalIdIfcRoot_attribute_simple
+                "1agiLUcM1BRBkpm4MHTm32";
+        bot:hasStorey  inst:storey_0ac65757-1196-4937-a9fd-f048d7d2f156 .
+
+inst:furniture_55fea4ed-50b5-4a7a-994e-c5e4606679fe_geometry
+        rdf:type                        geo:Geometry;
+        geo:asWKT                       "<https://lbd.example.com/ifc-local> MULTIPOINT Z((2.0 2.0 1.0), (2.5 2.5 1.5))"^^geo:wktLiteral;
+        <https://lbd.org/#asMTL>        "newmtl DefaultMaterial\nKa 0.700000 0.700000 0.700000\nKd 0.700000 0.700000 0.700000\nKs 0.000000 0.000000 0.000000\nd 1.000000\nillum 2\n\n";
+        <https://lbd.org/#asMTL_alpha>  "1.0"^^xsd:double;
+        <https://lbd.org/#asMTL_ka>     "#b3b3b3";
+        <https://lbd.org/#asMTL_kd>     "#b3b3b3";
+        <https://lbd.org/#asMTL_ks>     "#000000";
+        fog:asObj_v3.0-obj              "diAyLjAgMi4wIDEuMAp2IDIuMCAyLjAgMS41CnYgMi41IDIuMCAxLjUKdiAyLjUgMi4wIDEuMAp2IDIuNSAyLjUgMS41CnYgMi41IDIuNSAxLjAKdiAyLjAgMi41IDEuNQp2IDIuMCAyLjUgMS4wCmYgMiAxIDQKZiAzIDIgNApmIDMgNCA2CmYgNSAzIDYKZiA1IDYgOApmIDcgNSA4CmYgNyA4IDEKZiAyIDcgMQpmIDQgMSA2CmYgMSA4IDYKZiA1IDIgMwpmIDUgNyAyCg=="^^<https://www.w3.org/2001/XMLSchema#base64Binary>;
+        <https://w3id.org/ifctolbd/geometry#coordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#coordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#lengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#mapConversionApplied>
+                false;
+        <https://w3id.org/ifctolbd/geometry#objCoordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#objCoordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#objLengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#objUnitToMetres>
+                "1.0"^^xsd:double;
+        <https://w3id.org/ifctolbd/geometry#objectPlacementsApplied>
+                true;
+        <https://w3id.org/ifctolbd/geometry#unitToMetres>
+                "1.0"^^xsd:double;
+        <https://w3id.org/ifctolbd/geometry#wktCoordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#wktCoordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#wktLengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#wktUnitToMetres>
+                "1.0"^^xsd:double .
+
+<urn:ifctolbd:spatial-match:f9d96df6ea09266261edb9e215f05ece3bec277a2d037c1b39817ac8348a38dc>
+        rdf:type                   evidence:GeometricMembership;
+        evidence:area              inst:space_24fa89a6-80e7-4b43-8910-1ae1c395b771;
+        evidence:classification    "CROSSING";
+        evidence:contactToleranceMetres
+                "0.001"^^xsd:double;
+        evidence:derivationMethod  "IfcOpenShell native BRep 0.8.5";
+        evidence:element           inst:wall_c198611e-113c-4a80-a0d3-a84b8a9cd729;
+        evidence:overlapFraction   "0.5000000000000003"^^xsd:double .
+
+inst:wall_c198611e-113c-4a80-a0d3-a84b8a9cd729
+        rdf:type         beo:Wall , bot:Element;
+        rdfs:label       "Boundary wall";
+        props:globalIdIfcRoot_attribute_simple
+                "31c64U4JnAWA3Jg4kAdDSf";
+        omg:hasGeometry  inst:wall_c198611e-113c-4a80-a0d3-a84b8a9cd729_geometry .
+
+inst:ductsegment_4309e473-c658-4879-9ccc-589b10cfa58e
+        rdf:type         <https://pi.pauwel.be/voc/distributionelement#DuctSegment> , bot:Element;
+        rdfs:label       "Duct across rooms";
+        props:globalIdIfcRoot_attribute_simple
+                "132UHpnbX8UPpCM9iGpwME";
+        omg:hasGeometry  inst:ductsegment_4309e473-c658-4879-9ccc-589b10cfa58e_geometry .
+
+<urn:ifctolbd:spatial-match:1394c750c6f518c0fe6ba56e2f4f3ce8b8e6b100a80e70a09d262f05c40484a4>
+        rdf:type                   evidence:GeometricMembership;
+        evidence:area              inst:space_24fa89a6-80e7-4b43-8910-1ae1c395b771;
+        evidence:classification    "CROSSING";
+        evidence:contactToleranceMetres
+                "0.001"^^xsd:double;
+        evidence:derivationMethod  "IfcOpenShell native BRep 0.8.5";
+        evidence:element           inst:furniture_6a860f9c-9015-4483-9ab3-485099f237f8;
+        evidence:overlapFraction   "0.0010000000000012224"^^xsd:double .
+
+inst:ductsegment_4309e473-c658-4879-9ccc-589b10cfa58e_geometry
+        rdf:type                        geo:Geometry;
+        geo:asWKT                       "<https://lbd.example.com/ifc-local> MULTIPOINT Z((2.0 1.8 2.0), (6.0 2.1 2.3))"^^geo:wktLiteral;
+        <https://lbd.org/#asMTL>        "newmtl DefaultMaterial\nKa 0.700000 0.700000 0.700000\nKd 0.700000 0.700000 0.700000\nKs 0.000000 0.000000 0.000000\nd 1.000000\nillum 2\n\n";
+        <https://lbd.org/#asMTL_alpha>  "1.0"^^xsd:double;
+        <https://lbd.org/#asMTL_ka>     "#b3b3b3";
+        <https://lbd.org/#asMTL_kd>     "#b3b3b3";
+        <https://lbd.org/#asMTL_ks>     "#000000";
+        fog:asObj_v3.0-obj              "diAyLjAgMS44IDIuMAp2IDIuMCAxLjggMi4zCnYgNi4wIDEuOCAyLjMKdiA2LjAgMS44IDIuMAp2IDYuMCAyLjEgMi4zCnYgNi4wIDIuMSAyLjAKdiAyLjAgMi4xIDIuMwp2IDIuMCAyLjEgMi4wCmYgMiAxIDQKZiAzIDIgNApmIDMgNCA2CmYgNSAzIDYKZiA1IDYgOApmIDcgNSA4CmYgNyA4IDEKZiAyIDcgMQpmIDQgMSA2CmYgMSA4IDYKZiA1IDIgMwpmIDUgNyAyCg=="^^<https://www.w3.org/2001/XMLSchema#base64Binary>;
+        <https://w3id.org/ifctolbd/geometry#coordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#coordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#lengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#mapConversionApplied>
+                false;
+        <https://w3id.org/ifctolbd/geometry#objCoordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#objCoordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#objLengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#objUnitToMetres>
+                "1.0"^^xsd:double;
+        <https://w3id.org/ifctolbd/geometry#objectPlacementsApplied>
+                true;
+        <https://w3id.org/ifctolbd/geometry#unitToMetres>
+                "1.0"^^xsd:double;
+        <https://w3id.org/ifctolbd/geometry#wktCoordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#wktCoordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#wktLengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#wktUnitToMetres>
+                "1.0"^^xsd:double .
+
+inst:storey_0ac65757-1196-4937-a9fd-f048d7d2f156
+        rdf:type      bot:Storey;
+        rdfs:label    "Level 1";
+        props:globalIdIfcRoot_attribute_simple
+                "0AnbTN4PP9Dwdzy4ZNql5M";
+        bot:hasSpace  inst:space_24fa89a6-80e7-4b43-8910-1ae1c395b771 .
+
+inst:wall_c198611e-113c-4a80-a0d3-a84b8a9cd729_geometry
+        rdf:type                        geo:Geometry;
+        geo:asWKT                       "<https://lbd.example.com/ifc-local> MULTIPOINT Z((3.9 0.0 0.0), (4.1 4.0 3.0))"^^geo:wktLiteral;
+        <https://lbd.org/#asMTL>        "newmtl IfcWall\nKa 0.900000 0.900000 0.900000\nKd 0.900000 0.900000 0.900000\nKs 0.000000 0.000000 0.000000\nd 1.000000\nillum 2\n\n";
+        <https://lbd.org/#asMTL_alpha>  "1.0"^^xsd:double;
+        <https://lbd.org/#asMTL_ka>     "#e6e6e6";
+        <https://lbd.org/#asMTL_kd>     "#e6e6e6";
+        <https://lbd.org/#asMTL_ks>     "#000000";
+        fog:asObj_v3.0-obj              "diAzLjkgMC4wIDAuMAp2IDMuOSAwLjAgMy4wCnYgNC4xIDAuMCAzLjAKdiA0LjEgMC4wIDAuMAp2IDQuMSA0LjAgMy4wCnYgNC4xIDQuMCAwLjAKdiAzLjkgNC4wIDMuMAp2IDMuOSA0LjAgMC4wCmYgMiAxIDQKZiAzIDIgNApmIDMgNCA2CmYgNSAzIDYKZiA1IDYgOApmIDcgNSA4CmYgNyA4IDEKZiAyIDcgMQpmIDQgMSA2CmYgMSA4IDYKZiA1IDIgMwpmIDUgNyAyCg=="^^<https://www.w3.org/2001/XMLSchema#base64Binary>;
+        <https://w3id.org/ifctolbd/geometry#coordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#coordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#lengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#mapConversionApplied>
+                false;
+        <https://w3id.org/ifctolbd/geometry#objCoordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#objCoordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#objLengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#objUnitToMetres>
+                "1.0"^^xsd:double;
+        <https://w3id.org/ifctolbd/geometry#objectPlacementsApplied>
+                true;
+        <https://w3id.org/ifctolbd/geometry#unitToMetres>
+                "1.0"^^xsd:double;
+        <https://w3id.org/ifctolbd/geometry#wktCoordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#wktCoordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#wktLengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#wktUnitToMetres>
+                "1.0"^^xsd:double .
+
+<urn:ifctolbd:spatial-match:9e9c8f5270ff27f90b6b7c32042ed11adffa2e20bf699362f5cd2d95ed900b98>
+        rdf:type                   evidence:GeometricMembership;
+        evidence:area              inst:space_24fa89a6-80e7-4b43-8910-1ae1c395b771;
+        evidence:classification    "INSIDE";
+        evidence:contactToleranceMetres
+                "0.001"^^xsd:double;
+        evidence:derivationMethod  "IfcOpenShell native BRep 0.8.5";
+        evidence:element           inst:furniture_55fea4ed-50b5-4a7a-994e-c5e4606679fe .
+
+inst:furniture_4586fd34-0404-4001-a7fc-dfbf7af2dc8e_geometry
+        rdf:type                        geo:Geometry;
+        geo:asWKT                       "<https://lbd.example.com/ifc-local> MULTIPOINT Z((1.0 1.0 1.0), (1.5 1.5 1.5))"^^geo:wktLiteral;
+        <https://lbd.org/#asMTL>        "newmtl DefaultMaterial\nKa 0.700000 0.700000 0.700000\nKd 0.700000 0.700000 0.700000\nKs 0.000000 0.000000 0.000000\nd 1.000000\nillum 2\n\n";
+        <https://lbd.org/#asMTL_alpha>  "1.0"^^xsd:double;
+        <https://lbd.org/#asMTL_ka>     "#b3b3b3";
+        <https://lbd.org/#asMTL_kd>     "#b3b3b3";
+        <https://lbd.org/#asMTL_ks>     "#000000";
+        fog:asObj_v3.0-obj              "diAxLjAgMS4wIDEuMAp2IDEuMCAxLjAgMS41CnYgMS41IDEuMCAxLjUKdiAxLjUgMS4wIDEuMAp2IDEuNSAxLjUgMS41CnYgMS41IDEuNSAxLjAKdiAxLjAgMS41IDEuNQp2IDEuMCAxLjUgMS4wCmYgMiAxIDQKZiAzIDIgNApmIDMgNCA2CmYgNSAzIDYKZiA1IDYgOApmIDcgNSA4CmYgNyA4IDEKZiAyIDcgMQpmIDQgMSA2CmYgMSA4IDYKZiA1IDIgMwpmIDUgNyAyCg=="^^<https://www.w3.org/2001/XMLSchema#base64Binary>;
+        <https://w3id.org/ifctolbd/geometry#coordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#coordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#lengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#mapConversionApplied>
+                false;
+        <https://w3id.org/ifctolbd/geometry#objCoordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#objCoordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#objLengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#objUnitToMetres>
+                "1.0"^^xsd:double;
+        <https://w3id.org/ifctolbd/geometry#objectPlacementsApplied>
+                true;
+        <https://w3id.org/ifctolbd/geometry#unitToMetres>
+                "1.0"^^xsd:double;
+        <https://w3id.org/ifctolbd/geometry#wktCoordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#wktCoordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#wktLengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#wktUnitToMetres>
+                "1.0"^^xsd:double .
+
+inst:furniture_91dbffd1-a726-4643-8b24-fa7af4bc9e80
+        rdf:type         furn:Furniture , bot:Element;
+        rdfs:label       "Edge contact A";
+        props:globalIdIfcRoot_attribute_simple
+                "2Hs$$HfoP6Guia_dhql9w0";
+        omg:hasGeometry  inst:furniture_91dbffd1-a726-4643-8b24-fa7af4bc9e80_geometry .
+
+inst:furniture_7266178c-0829-4d70-9650-cc6692c8d178_geometry
+        rdf:type                        geo:Geometry;
+        geo:asWKT                       "<https://lbd.example.com/ifc-local> MULTIPOINT Z((4.0 1.0 1.0), (4.5 1.5 1.5))"^^geo:wktLiteral;
+        <https://lbd.org/#asMTL>        "newmtl DefaultMaterial\nKa 0.700000 0.700000 0.700000\nKd 0.700000 0.700000 0.700000\nKs 0.000000 0.000000 0.000000\nd 1.000000\nillum 2\n\n";
+        <https://lbd.org/#asMTL_alpha>  "1.0"^^xsd:double;
+        <https://lbd.org/#asMTL_ka>     "#b3b3b3";
+        <https://lbd.org/#asMTL_kd>     "#b3b3b3";
+        <https://lbd.org/#asMTL_ks>     "#000000";
+        fog:asObj_v3.0-obj              "diA0LjAgMS4wIDEuMAp2IDQuMCAxLjAgMS41CnYgNC41IDEuMCAxLjUKdiA0LjUgMS4wIDEuMAp2IDQuNSAxLjUgMS41CnYgNC41IDEuNSAxLjAKdiA0LjAgMS41IDEuNQp2IDQuMCAxLjUgMS4wCmYgMiAxIDQKZiAzIDIgNApmIDMgNCA2CmYgNSAzIDYKZiA1IDYgOApmIDcgNSA4CmYgNyA4IDEKZiAyIDcgMQpmIDQgMSA2CmYgMSA4IDYKZiA1IDIgMwpmIDUgNyAyCg=="^^<https://www.w3.org/2001/XMLSchema#base64Binary>;
+        <https://w3id.org/ifctolbd/geometry#coordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#coordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#lengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#mapConversionApplied>
+                false;
+        <https://w3id.org/ifctolbd/geometry#objCoordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#objCoordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#objLengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#objUnitToMetres>
+                "1.0"^^xsd:double;
+        <https://w3id.org/ifctolbd/geometry#objectPlacementsApplied>
+                true;
+        <https://w3id.org/ifctolbd/geometry#unitToMetres>
+                "1.0"^^xsd:double;
+        <https://w3id.org/ifctolbd/geometry#wktCoordinateReferenceSystem>
+                "https://lbd.example.com/ifc-local";
+        <https://w3id.org/ifctolbd/geometry#wktCoordinateSpace>
+                "local-engineering";
+        <https://w3id.org/ifctolbd/geometry#wktLengthUnit>
+                "metre";
+        <https://w3id.org/ifctolbd/geometry#wktUnitToMetres>
+                "1.0"^^xsd:double .
+
+<urn:ifctolbd:spatial-match:fc8f9c314be0ce0caec0be8396e8e42c6a3c1c1fb2388a6fb8c3eea34afdead4>
+        rdf:type                   evidence:GeometricMembership;
+        evidence:area              inst:space_24fa89a6-80e7-4b43-8910-1ae1c395b771;
+        evidence:classification    "TOUCHING";
+        evidence:contactToleranceMetres
+                "0.001"^^xsd:double;
+        evidence:derivationMethod  "IfcOpenShell native BRep 0.8.5";
+        evidence:distanceMetres    4.999999999997229E-4;
+        evidence:distanceUnit      unit:M;
+        evidence:element           inst:furniture_d45f84a4-e178-4625-afe1-f797ad54b4f5;
+        evidence:proximityOnly     true .

@@ -1,5 +1,7 @@
 # IFCtoLBD_OpenAPI_Node_js
 
+Windows PowerShell commands: [run the examples on Windows](../docs/windows-powershell.md).
+
 `IFCtoLBD_OpenAPI_Node_js` is the modern HTTP API for IFCtoLBD. It keeps the
 legacy `GET /hello` and `POST /convertIFCtoLBD` routes and adds a versioned API,
 OpenAPI 3.1 documentation, health probes, bounded multipart uploads, structured
@@ -27,6 +29,16 @@ npm test
 npm start
 ```
 
+**PowerShell:**
+
+```powershell
+cd IFCtoLBD_OpenAPI_Node_js
+npm.cmd install
+npm.cmd run build:converter
+npm.cmd test
+npm.cmd start
+```
+
 The default address is <http://127.0.0.1:8080>. OpenAPI UI is at
 <http://127.0.0.1:8080/docs/> and the machine-readable document is at
 <http://127.0.0.1:8080/openapi.json>.
@@ -39,6 +51,17 @@ curl --fail-with-body \
   -F 'ifcFile=@../IFCtoLBD/src/main/resources/Duplex_A.ifc' \
   -F 'profile=properties-opm' \
   -o ifc2lbd.ttl \
+  http://127.0.0.1:8080/api/v1/convert
+```
+
+**PowerShell:**
+
+```powershell
+curl.exe --fail-with-body `
+  -H 'Accept: text/turtle' `
+  -F 'ifcFile=@../IFCtoLBD/src/main/resources/Duplex_A.ifc' `
+  -F 'profile=properties-opm' `
+  -o ifc2lbd.ttl `
   http://127.0.0.1:8080/api/v1/convert
 ```
 
@@ -117,6 +140,20 @@ curl --fail-with-body \
   http://127.0.0.1:8080/api/v1/retrieve
 ```
 
+**PowerShell:**
+
+```powershell
+curl.exe --fail-with-body `
+  -F 'dataFile=@building.ttl' `
+  -F 'externalLinksFile=@building.links.ttl' `
+  -F 'externalLinkReportFile=@building.links-report.ttl' `
+  -F 'provenanceFile=@building.provenance.ttl' `
+  -F 'task=inspect' `
+  -F 'identifier=2O2Fr$t4X7Zf8NOew3FLOH' `
+  -F 'limit=200' `
+  http://127.0.0.1:8080/api/v1/retrieve
+```
+
 Use `task=find` with `identifier`, `type`, or `spatialLocation`, or `task=links` with `identifier`.
 Results distinguish empty, missing, ambiguous, unsupported, and execution-error outcomes and report
 truncation explicitly. Accepted inputs are Turtle, N-Triples, and RDF/XML.
@@ -129,6 +166,14 @@ npm test            # HTTP and option-validation tests; no JVM required
 npm run smoke       # real conversion using the shaded Java distribution
 ```
 
+**PowerShell:**
+
+```powershell
+npm.cmd run check       # JavaScript syntax
+npm.cmd test            # HTTP and option-validation tests; no JVM required
+npm.cmd run smoke       # real conversion using the shaded Java distribution
+```
+
 ## Container image
 
 Build the converter first, then build from the repository root so Docker can
@@ -136,6 +181,14 @@ copy the shaded JAR and repository legal notices:
 
 ```sh
 npm --prefix IFCtoLBD_OpenAPI_Node_js run build:converter
+docker build -f IFCtoLBD_OpenAPI_Node_js/Dockerfile -t ifctolbd_openapi_node_js .
+docker run --rm -p 8080:8080 ifctolbd_openapi_node_js
+```
+
+**PowerShell:**
+
+```powershell
+npm.cmd --prefix IFCtoLBD_OpenAPI_Node_js run build:converter
 docker build -f IFCtoLBD_OpenAPI_Node_js/Dockerfile -t ifctolbd_openapi_node_js .
 docker run --rm -p 8080:8080 ifctolbd_openapi_node_js
 ```

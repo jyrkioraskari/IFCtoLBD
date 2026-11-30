@@ -7,6 +7,18 @@ You need a source build of IFCtoLBD, Java 21, and Python with IfcOpenShell 0.8.5
 available to the converter. Scoped export uses the native IfcOpenShell BRep
 backend. The ordinary conversion options and output are unchanged.
 
+On Windows, the converter runs `python` by default; on other systems it runs
+`python3`. Check that the same Python environment has IfcOpenShell before
+exporting:
+
+```powershell
+python -m pip install ifcopenshell==0.8.5
+python -c "import ifcopenshell; print(ifcopenshell.version)"
+```
+
+If you use a different Python environment, select its executable with
+`-Difctolbd.ifcopenshell.python=C:\path\to\python.exe` before `-cp`.
+
 ## Preview and export in the desktop
 
 Read an IFC model, then choose **Export by space or zone** in the advanced
@@ -101,6 +113,14 @@ omitted, all three are included. Use `--spatial-contact-tolerance-mm 1` to set
 the contact tolerance. The exported path, graph count, and incomplete area IDs
 are printed after a successful write. An unknown or ambiguous ID is rejected
 before writing a destination file.
+
+The spatial CLI export (`--spatial-area`) enables `--hasGeometry` and
+`--hasWKT` by default, so
+the selected area and every included element with available geometry have an
+`omg:hasGeometry` description and bounding box WKT in the scoped graph. These
+descriptions are bounding boxes, not the native solids used to classify the
+matches. Explicit `--hasGeometry=false` or `--hasWKT=false` keeps the corresponding
+output disabled. Ordinary conversion retains its existing defaults.
 
 ## Java API
 

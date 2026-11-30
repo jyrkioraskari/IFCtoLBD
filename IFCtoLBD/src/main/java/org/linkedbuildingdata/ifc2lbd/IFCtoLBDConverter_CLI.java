@@ -342,6 +342,10 @@ public class IFCtoLBDConverter_CLI implements Callable<Integer> {
 		request.getProperties().setHasBuildingProperties(true);
 		request.getProperties().setHasNonLBDElement(true);
 		request.getProperties().setIfcZones(true);
+		if (!spatialAreas.isEmpty()) {
+			request.getProperties().setHasGeometry(hasGeometry.orElse(true) || hasWireframe.orElse(false));
+			request.getProperties().setHasBoundingBoxWKT(hasBoundingBoxWKT.orElse(true));
+		}
 		try (ConversionSession session = new ConversionSession(staging.orElse(ConversionSession.Storage.MEMORY));
 				IFCtoLBDConverter converter = new IFCtoLBDConverter(session,
 						uriBase.orElse("https://lbd.example.com/"), hasPropertiesBlankNodes.orElse(false), props_level.orElse(1));

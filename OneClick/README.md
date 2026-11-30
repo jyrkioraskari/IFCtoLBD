@@ -1,5 +1,7 @@
 # OneClick
 
+Windows PowerShell commands: [run the examples on Windows](../docs/windows-powershell.md).
+
 A focused web interface for opening an IFC file, choosing one export
 scope, previewing the selection, and downloading lightweight Linked Building
 Data as Turtle.
@@ -19,6 +21,12 @@ Install the Python packages in the Python environment used by the server:
 
 ```sh
 python3 -m pip install ifcopenshell==0.8.5 'shapely>=2,<3'
+```
+
+**PowerShell:**
+
+```powershell
+python -m pip install ifcopenshell==0.8.5 'shapely>=2,<3'
 ```
 
 The server tries `python3`, then `python` on Unix. On Windows it checks active
@@ -41,7 +49,7 @@ installer. Then run, replacing the path with your installation:
 ```powershell
 $env:ONECLICK_PYTHON = 'C:\Users\you\AppData\Local\Programs\Python\Python313\python.exe'
 & $env:ONECLICK_PYTHON -m pip install 'ifcopenshell==0.8.5' 'shapely>=2,<3'
-npm --prefix OneClick start
+npm.cmd --prefix OneClick start
 ```
 
 The Microsoft Store app execution alias can print “Python was not found” even
@@ -60,6 +68,12 @@ After `npm --prefix OneClick run build`, start the packaged app with
 npm --prefix OneClick start
 ```
 
+**PowerShell:**
+
+```powershell
+npm.cmd --prefix OneClick start
+```
+
 Then open <http://127.0.0.1:4173>. `npm start` serves the source files, so
 changes appear without rebuilding. The packaged command above serves `dist/`.
 After opening a model, click its file summary to choose another IFC file. A new
@@ -72,6 +86,14 @@ npm --prefix OneClick run check
 cd OneClick && python3 -m unittest discover -s test
 ```
 
+**PowerShell:**
+
+```powershell
+npm.cmd --prefix OneClick test
+npm.cmd --prefix OneClick run check
+cd OneClick; python -m unittest discover -s test
+```
+
 ## Command-line export
 
 The source checkout also provides a separate OneClick CLI. It uses the same
@@ -79,6 +101,13 @@ IfcOpenShell extractor and Turtle serializer as the web app; the Java
 `IFCtoLBDConverter_CLI` and its defaults are unchanged. From the repository root:
 
 ```sh
+node OneClick/cli.mjs --ifc IFCtoLBD/src/main/resources/Duplex_A.ifc --selection floorplan
+node OneClick/cli.mjs --ifc IFCtoLBD/src/main/resources/Duplex_A.ifc --selection products:building --output duplex-building.ttl
+```
+
+**PowerShell:**
+
+```powershell
 node OneClick/cli.mjs --ifc IFCtoLBD/src/main/resources/Duplex_A.ifc --selection floorplan
 node OneClick/cli.mjs --ifc IFCtoLBD/src/main/resources/Duplex_A.ifc --selection products:building --output duplex-building.ttl
 ```

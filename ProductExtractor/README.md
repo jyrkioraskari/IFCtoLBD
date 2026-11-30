@@ -1,5 +1,7 @@
 # ProductExtractor
 
+Windows PowerShell commands: [run the examples on Windows](../docs/windows-powershell.md).
+
 ProductExtractor reads [IFCtoLBD](../README.md) Linked Building Data (LBD)
 Turtle output and writes a **JSON array with one summary per building element**.
 Each summary collects:
@@ -28,11 +30,24 @@ not part of the Maven reactor.
 pip install -e .
 ```
 
+**PowerShell:**
+
+```powershell
+python -m pip install -e .
+```
+
 This installs the `product-extractor` command and its only runtime dependency,
 [rdflib](https://rdflib.readthedocs.io/). To run the tests:
 
 ```sh
 pip install -e .[test]
+pytest
+```
+
+**PowerShell:**
+
+```powershell
+python -m pip install -e .[test]
 pytest
 ```
 
@@ -164,6 +179,26 @@ product-extractor -i model.ttl --list-types
 product-extractor -i model.ttl -o - --compact
 ```
 
+**PowerShell:**
+
+```powershell
+# Summarise every building element in the file
+product-extractor --input model.ttl
+
+# Write to a chosen file
+product-extractor -i model.ttl -o elements.json
+
+# Only walls and slabs (types match rdf:type local names, case-insensitive)
+product-extractor -i model.ttl -o walls.json --types Wall,Slab
+product-extractor -i model.ttl -o doors.json -t beo:Door
+
+# Discover which types a file contains
+product-extractor -i model.ttl --list-types
+
+# Print compact JSON to standard output
+product-extractor -i model.ttl -o - --compact
+```
+
 The same commands work with `python -m product_extractor ...`. The input may be
 a merged Turtle file (`.ttl`) or a TriG/N-Quads file (`.trig`, `.nq`); named
 graphs are merged before extraction. Without `--output`, the result is written
@@ -187,6 +222,17 @@ java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar \
   model.ifc
 ```
 
+**PowerShell:**
+
+```powershell
+java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar `
+  org.linkedbuildingdata.ifc2lbd.IFCtoLBDConverter_CLI `
+  --url https://example.com/building/ `
+  --target_file model.ttl `
+  --profile materials-bmo `
+  model.ifc
+```
+
 The `materials-bmo` profile adds the material assignments and layer sets that
 the summary's `materials` section reports; see
 [docs/materials-bmo.md](../docs/materials-bmo.md). Turtle is the merged data
@@ -198,6 +244,14 @@ ProductExtractor also accepts.
 For interactive use, start the local web interface:
 
 ```sh
+product-extractor --web --input model.ttl --port 8000
+# or without a file, and load it in the browser:
+product-extractor --web
+```
+
+**PowerShell:**
+
+```powershell
 product-extractor --web --input model.ttl --port 8000
 # or without a file, and load it in the browser:
 product-extractor --web
@@ -334,6 +388,12 @@ control.
 ## Tests
 
 ```sh
+pytest
+```
+
+**PowerShell:**
+
+```powershell
 pytest
 ```
 

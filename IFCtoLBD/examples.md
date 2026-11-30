@@ -1,6 +1,18 @@
 
 ## IFCtoLBD Java Implementation
 
+For a current build and runnable example on Windows, see the
+[PowerShell guide](../docs/windows-powershell.md) and
+[Java examples guide](../docs/java_examples.md). From the repository root in
+PowerShell, build the example classes and run the first example. Keep the
+compiled classes first on the classpath so the example can open its bundled IFC
+resource as a file:
+
+```powershell
+.\mvnw.cmd -pl IFCtoLBD -am package -DskipTests
+java -cp 'IFCtoLBD/target/classes;IFCtoLBD_MCP/lib/ifctolbd-converter.jar' examples.Example1
+```
+
 The example source code can be found in the IFCtoLBD/src/main/java/examples  subfolder
 
 

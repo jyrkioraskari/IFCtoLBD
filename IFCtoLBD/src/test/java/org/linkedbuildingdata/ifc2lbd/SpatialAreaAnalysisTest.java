@@ -8,6 +8,13 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 
 class SpatialAreaAnalysisTest {
+    @Test void selectsWindowsPythonWithoutOverridingExplicitChoice() {
+        assertEquals("python", SpatialAreaAnalysis.pythonExecutable("Windows 11", null));
+        assertEquals("python3", SpatialAreaAnalysis.pythonExecutable("Linux", null));
+        assertEquals("C:\\Python314\\python.exe", SpatialAreaAnalysis.pythonExecutable("Windows 11",
+                "C:\\Python314\\python.exe"));
+    }
+
     @Test void previewUsesMappedElementTypeSelection() {
         var area = new SpatialAreaAnalysis.Area("room", "IfcSpace", "Room", java.util.List.of(),
                 java.util.List.of(), java.util.List.of(

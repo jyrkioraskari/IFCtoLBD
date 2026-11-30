@@ -49,6 +49,7 @@ class SpatialCliIntegrationTest {
         try (ZipFile zip = new ZipFile(zipPath.toFile())) {
             assertEquals(2, zip.size());
             java.util.Set<String> common = null;
+            java.util.Set<String> observedMatches = new java.util.HashSet<>();
             boolean propertyFound = false;
             for (var entry : zip.stream().toList()) {
                 Model model = ModelFactory.createDefaultModel();
@@ -64,6 +65,21 @@ class SpatialCliIntegrationTest {
                     assertTrue(model.contains(null, model.createProperty(
                             "https://w3id.org/ifctolbd/evidence#hasGeometricMembership"),
                             (org.apache.jena.rdf.model.RDFNode) null));
+                    var membership = model.createProperty("https://w3id.org/ifctolbd/evidence#hasGeometricMembership");
+                    var classification = model.createProperty("https://w3id.org/ifctolbd/evidence#classification");
+                    var element = model.createProperty("https://w3id.org/ifctolbd/evidence#element");
+                    var geometry = model.createProperty("https://w3id.org/omg#hasGeometry");
+                    var wkt = model.createProperty("http://www.opengis.net/ont/geosparql#asWKT");
+                    for (var decision : model.listObjectsOfProperty(membership).toList()) {
+                        var result = decision.asResource();
+                        observedMatches.add(result.getProperty(classification).getString());
+                        var matchedElement = result.getPropertyResourceValue(element);
+                        assertNotNull(matchedElement);
+                        var describedGeometry = matchedElement.getPropertyResourceValue(geometry);
+                        assertNotNull(describedGeometry, "Matched element should have geometry: " + matchedElement);
+                        assertTrue(model.contains(describedGeometry, wkt),
+                                "Matched element should have WKT: " + matchedElement);
+                    }
                     propertyFound |= model.contains(null, model.createProperty(
                             "https://w3id.org/ifctolbd/evidence#sourcePath"),
                             model.createLiteral("Pset_SpatialExportTest.FireRating"));
@@ -72,6 +88,7 @@ class SpatialCliIntegrationTest {
                 } finally { model.close(); }
             }
             assertFalse(common.isEmpty(), "A shared crossing element keeps one LBD IRI across graphs");
+            assertEquals(java.util.Set.of("INSIDE", "TOUCHING", "CROSSING"), observedMatches);
             assertTrue(propertyFound, "The owned OPM property chain reaches the source value");
         }
     }
