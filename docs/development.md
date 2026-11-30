@@ -604,6 +604,12 @@ java -Difctolbd.ifcopenshell.python=/absolute/path/to/python \
 objects may legitimately have no mesh geometry. Geometry export is optional
 for learning RDF or querying topology.
 
+[Export by space or zone](spatial-export.md) currently requires the native
+IfcOpenShell BRep backend, even when the ordinary geometry export uses the
+legacy fallback. Its analysis and RDF conversion each parse the IFC; see the
+guide's [current limits and recovery](spatial-export.md#current-limits-and-recovery)
+before using scoped results on models with very large engineering coordinates.
+
 Structured callers can obtain backend-neutral triangle data through
 `GeometryResult.getTessellatedMesh(guid)`. The returned `TessellatedMesh`
 contains immutable positions, optional normals, triangle indices, materials,

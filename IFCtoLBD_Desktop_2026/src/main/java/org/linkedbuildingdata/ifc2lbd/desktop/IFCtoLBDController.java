@@ -266,6 +266,9 @@ public class IFCtoLBDController implements Initializable, FxInterface {
 	private Button convert2RDFButton;
 
 	@FXML
+	private Button exportSpatialButton;
+
+	@FXML
 	private Button basicConvert2RDFButton;
 
 	@FXML
@@ -2677,9 +2680,32 @@ public class IFCtoLBDController implements Initializable, FxInterface {
 	private void setRunReady(boolean ready) {
 		setRunButtonReady(this.convert2RDFButton, ready);
 		setRunButtonReady(this.basicConvert2RDFButton, ready);
+		if (this.exportSpatialButton != null) this.exportSpatialButton.setDisable(!ready);
 		if (ready) {
 			setSelectIfcDefault(false);
 		}
+	}
+
+	@FXML
+	private void exportBySpaceOrZone() {
+		ConversionSettings settings = currentSettings();
+		if (settings.ifcFileName() == null) return;
+		org.linkedbuildingdata.ifc2lbd.ConversionProperties properties =
+				new org.linkedbuildingdata.ifc2lbd.ConversionProperties();
+		properties.setHasBuildingElements(true);
+		properties.setHasBuildingProperties(true);
+		properties.setHasNonLBDElement(true);
+		properties.setHasUnits(settings.hasUnits());
+		properties.setHasHierarchicalNaming(settings.hasHierarchicalNaming());
+		properties.setIfcSpaceBoundaries(true);
+		properties.setIfcZones(true);
+		if (settings.propertiesAsPropertySets())
+			properties.setPropertyMode(org.linkedbuildingdata.ifc2lbd.ConversionProperties.PropertyMode.OPM);
+		else if (settings.hasSimpleProperties())
+			properties.setPropertyMode(org.linkedbuildingdata.ifc2lbd.ConversionProperties.PropertyMode.SIMPLE);
+		new SpatialExportDialog((Stage) this.exportSpatialButton.getScene().getWindow(),
+				java.nio.file.Path.of(settings.ifcFileName()), settings.baseUri(), settings.propsLevel(),
+				settings.hasPropertiesBlankNodes(), properties, selectedElementTypes(), selectedPropertySets()).show();
 	}
 
 	private static void setRunButtonReady(Button button, boolean ready) {

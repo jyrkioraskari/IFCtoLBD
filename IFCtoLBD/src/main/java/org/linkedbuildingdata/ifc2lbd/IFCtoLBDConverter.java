@@ -539,6 +539,31 @@ public class IFCtoLBDConverter extends IFCtoLBDConverterCore implements AutoClos
 		}
 	}
 
+	/** Complete the mapped area inventory for a scoped spatial export. */
+	public Map<String, List<Resource>> mappedSpatialResourcesByGlobalId() {
+		var stagingDataset = getStagingDataset();
+		boolean ownsTransaction = !stagingDataset.isInTransaction();
+		if (ownsTransaction) stagingDataset.begin(org.apache.jena.query.ReadWrite.READ);
+		try {
+			for (String kind : List.of("IfcSpace", "IfcSpatialZone")) {
+				for (Resource source : IfcMappingSupport.instances(stagingDataset.getDefaultModel(), kind)) {
+					if (lbdResourceByIfcResource.containsKey(source)) continue;
+					if (org.linkedbuildingdata.ifc2lbd.core.utils.IfcOWLUtils.getGUID(source, ifcOWL) == null) continue;
+					Resource target = mapIfcResource(source, kind.equals("IfcSpace") ? "Space" : "Zone");
+					target.addProperty(org.apache.jena.vocabulary.RDF.type,
+							kind.equals("IfcSpace") ? org.linkedbuildingdata.ifc2lbd.namespace.BOT.space
+									: org.linkedbuildingdata.ifc2lbd.namespace.BOT.zone);
+					mapIfcMetadata(source, target);
+				}
+			}
+			IfcZoneStage.map(stagingDataset.getDefaultModel(), ifcOWL, lbd_general_output_model,
+					lbdResourceByIfcResource, this::mapIfcResource, this::mapIfcMetadata);
+			return Map.copyOf(resourcesByGlobalId());
+		} finally {
+			if (ownsTransaction) stagingDataset.end();
+		}
+	}
+
 	/** Timings for the last successfully completed structured conversion. */
 	public Optional<ConversionTimings> getLastTimings() {
 		return Optional.ofNullable(lastTimings);

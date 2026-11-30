@@ -26,6 +26,10 @@ the version installed from this checkout; it does not assume that this source
 version is already published to a public package repository. Let Maven resolve
 transitive dependencies rather than combining unrelated release JARs.
 
+For typed space and zone analysis and per-area RDF output, see the
+[spatial export Java API](spatial-export.md#java-api). It uses
+`SpatialAreaAnalysis` and `SpatialGraphExporter` independently of JavaFX.
+
 ## Convert, query, and save
 
 Save this as `ConvertModel.java` in your application’s Java source directory.

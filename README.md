@@ -29,6 +29,8 @@ introduction below. **New to RDF or SPARQL?** Start with the
   Linked Building Data submodels.
 - **Choose what to export:** select element types, property sets, and options
   for properties, units, and geometry.
+- **Export by space or zone** in a source build: preview geometric matches and
+  save one RDF graph per selected area. [See the procedure and current limits](docs/spatial-export.md).
 - **Explore your building:** query the data with SPARQL, validate it with SHACL,
   and preview exported geometry in the desktop app.
 - **Summarize building products as JSON:** use ProductExtractor to collect each

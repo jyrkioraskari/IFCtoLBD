@@ -248,6 +248,21 @@ public class IFCtoLBDConverter_CLI implements Callable<Integer> {
 	@Option(names = "--retrieval-output", description = "Write focused retrieval JSON to this file instead of standard output.")
 	private Optional<Path> retrievalOutput;
 
+	@Option(names = "--list-spatial-areas", description = "List IFC spaces and zones with geometric preview counts.")
+	private boolean listSpatialAreas;
+
+	@Option(names = "--spatial-area", description = "Export a space or zone by IFC GlobalId or LBD IRI. May be repeated.")
+	private List<String> spatialAreas = new java.util.ArrayList<>();
+
+	@Option(names = "--spatial-contact-tolerance-mm", defaultValue = "1.0", description = "Contact tolerance in millimetres (default: 1).")
+	private double spatialContactToleranceMm;
+
+	@Option(names = "--spatial-format", defaultValue = "TURTLE", description = "Spatial graph format: ${COMPLETION-CANDIDATES}.")
+	private SpatialGraphExporter.Format spatialFormat;
+
+	@Option(names = "--spatial-match", description = "Include geometric match: INSIDE, TOUCHING, CROSSING. May be repeated.")
+	private Set<String> spatialMatches = new HashSet<>();
+
 	@Option(names = "--compare-to", description = "Compare the input with this earlier IFC revision. Requires --profile=revision-ready and --model-scope.")
 	private Optional<Path> previousIfc;
 
@@ -294,6 +309,7 @@ public class IFCtoLBDConverter_CLI implements Callable<Integer> {
 		System.out.println("Target is: " + outputFile);
 		classificationResolver = prepareClassificationResolver();
 		if (previousIfc.isPresent()) return compareRevisions(ifcFile, Path.of(outputFile));
+		if (listSpatialAreas || !spatialAreas.isEmpty()) return spatialWorkflow(ifcFile, outputFile);
 		if (geometryArtifactDirectory.isPresent() != geometryArtifactBaseUri.isPresent())
 			throw new IllegalArgumentException("--geometry-artifact-directory and --geometry-artifact-base-uri must be used together");
 		if (!geometryArtifactFormats.isEmpty() && geometryArtifactDirectory.isEmpty())
@@ -314,6 +330,48 @@ public class IFCtoLBDConverter_CLI implements Callable<Integer> {
 				writeOptionalModel(provenanceOutput, result.getManifestModel());
 				runSavedQuery(result.getModel());
 				runFocusedRetrieval(result);
+			}
+		}
+		return 0;
+	}
+
+	private int spatialWorkflow(File ifcFile, String normalOutputFile) throws Exception {
+		SpatialAreaAnalysis.Result analysis = SpatialAreaAnalysis.analyze(ifcFile.toPath(), spatialContactToleranceMm);
+		ConversionRequest request = createRequest(ifcFile);
+		request.getProperties().setHasBuildingElements(true);
+		request.getProperties().setHasBuildingProperties(true);
+		request.getProperties().setHasNonLBDElement(true);
+		request.getProperties().setIfcZones(true);
+		try (ConversionSession session = new ConversionSession(staging.orElse(ConversionSession.Storage.MEMORY));
+				IFCtoLBDConverter converter = new IFCtoLBDConverter(session,
+						uriBase.orElse("https://lbd.example.com/"), hasPropertiesBlankNodes.orElse(false), props_level.orElse(1));
+				ConversionResult result = converter.convert(request)) {
+			var mapped = converter.mappedSpatialResourcesByGlobalId();
+			analysis = SpatialAreaAnalysis.withMappedElements(analysis, mapped);
+			if (listSpatialAreas) {
+				for (SpatialAreaAnalysis.Area area : analysis.areas()) {
+					String iri = mapped.getOrDefault(area.id(), List.of()).stream().map(r -> r.getURI())
+							.findFirst().orElse("unmapped");
+					var counts = area.matches().stream().collect(java.util.stream.Collectors.groupingBy(
+							SpatialAreaAnalysis.Match::status, java.util.stream.Collectors.counting()));
+					System.out.println(area.id() + "\t" + area.kind() + "\t" + area.name() + "\t" + iri
+							+ "\tinside=" + counts.getOrDefault("INSIDE", 0L)
+								+ " touching=" + counts.getOrDefault("TOUCHING", 0L)
+								+ " crossing=" + counts.getOrDefault("CROSSING", 0L)
+								+ " unassessed=" + counts.getOrDefault("UNASSESSED", 0L)
+								+ (area.diagnostics().isEmpty() ? "" : " incomplete=" + String.join("; ", area.diagnostics())));
+				}
+			}
+			if (!spatialAreas.isEmpty()) {
+				String extension = spatialFormat == SpatialGraphExporter.Format.TRIG ? ".trig"
+						: spatialAreas.size() == 1 ? ".ttl" : ".zip";
+				Path target = target_file.map(Path::of).orElseGet(() -> Path.of(
+						normalOutputFile.replaceFirst("(?i)\\.(ttl|trig|zip)$", "") + extension));
+				var delivered = SpatialGraphExporter.export(result, mapped, analysis, spatialAreas,
+						spatialMatches.isEmpty() ? SpatialGraphExporter.DEFAULT_MATCHES : spatialMatches,
+						spatialFormat, target);
+				System.out.println("Spatial export: " + delivered.path() + " (" + delivered.graphCount()
+						+ " area graphs); incomplete areas: " + delivered.incompleteAreaIds());
 			}
 		}
 		return 0;
