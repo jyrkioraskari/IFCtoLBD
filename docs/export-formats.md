@@ -26,6 +26,14 @@ java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar \
   --JSON --jsonld-mode COMPACT --target_file building.jsonld model.ifc
 ```
 
+**PowerShell:**
+
+```powershell
+java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar `
+  org.linkedbuildingdata.ifc2lbd.IFCtoLBDConverter_CLI `
+  --JSON --jsonld-mode COMPACT --target_file building.jsonld model.ifc
+```
+
 `COMPACT` embeds the bundled IFCtoLBD v1 context, so common BOT relations such
 as `bot:containsElement` appear as the JSON name `containsElement` and IRI
 objects remain identifiers. `FLATTENED` gives the same graph a flattened,

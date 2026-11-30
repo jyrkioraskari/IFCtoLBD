@@ -50,6 +50,16 @@ java -version
 ./mvnw install
 ```
 
+**PowerShell:**
+
+```powershell
+git clone https://github.com/jyrkioraskari/IFCtoLBD.git
+cd IFCtoLBD
+java -version
+.\mvnw.cmd -version
+.\mvnw.cmd install
+```
+
 The root POM builds five modules in dependency order and installs their
 artifacts into your local Maven repository. You do not need to build each
 module manually. The first build needs access to dependency repositories.
@@ -73,6 +83,24 @@ npm --prefix IFCtoLBD_OpenAPI_Node_js test
 npm --prefix IFCtoLBD_OpenAPI_Node_js run smoke
 ```
 
+**PowerShell:**
+
+```powershell
+node .github/scripts/check-version-consistency.cjs
+node .github/scripts/check-doc-links.cjs
+.\mvnw.cmd install
+.\mvnw.cmd verify -Pintegration
+.\mvnw.cmd -pl IFCtoLBD -am -P release -DskipTests package
+npm.cmd --prefix IFCtoLBD_MCP ci
+npm.cmd --prefix IFCtoLBD_MCP run check
+npm.cmd --prefix IFCtoLBD_MCP run test:integration
+npm.cmd --prefix IFCtoLBD_MCP run smoke
+npm.cmd --prefix IFCtoLBD_OpenAPI_Node_js ci
+npm.cmd --prefix IFCtoLBD_OpenAPI_Node_js run check
+npm.cmd --prefix IFCtoLBD_OpenAPI_Node_js test
+npm.cmd --prefix IFCtoLBD_OpenAPI_Node_js run smoke
+```
+
 The `release` profile builds the converter, source, and Javadoc artifacts for
 inspection; it does not publish them. Publishing is a separate credentialed
 operation. The configured Maven deployment target is GitHub Packages. Do not
@@ -85,6 +113,12 @@ For only the converter and its required modules:
 ./mvnw -pl IFCtoLBD -am install
 ```
 
+**PowerShell:**
+
+```powershell
+.\mvnw.cmd -pl IFCtoLBD -am install
+```
+
 `-pl` selects a project and `-am` also builds the modules it depends on.
 The default converter test selection excludes the `integration`, `shacl`, and
 `slow` groups. Run broader checks when changing conversion behavior:
@@ -92,6 +126,13 @@ The default converter test selection excludes the `integration`, `shacl`, and
 ```sh
 ./mvnw verify -Pintegration
 ./mvnw verify -Pfull
+```
+
+**PowerShell:**
+
+```powershell
+.\mvnw.cmd verify -Pintegration
+.\mvnw.cmd verify -Pfull
 ```
 
 The integration profile includes converter and SHACL tests while excluding slow
@@ -110,6 +151,16 @@ java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar \
   IFCtoLBD/src/main/resources/Duplex_A.ifc
 ```
 
+**PowerShell:**
+
+```powershell
+.\mvnw.cmd -pl IFCtoLBD -am package -DskipTests
+java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar `
+  org.linkedbuildingdata.ifc2lbd.IFCtoLBDConverter_CLI `
+  --url https://example.com/building/ --target_file output.ttl `
+  IFCtoLBD/src/main/resources/Duplex_A.ifc
+```
+
 This bundled JAR contains the converter and its dependencies; the shade plugin
 writes it into the MCP distribution directory. Its manifest currently points to
 the legacy converter entry point, so use the explicit class above for the modern
@@ -122,6 +173,15 @@ For product elements in a source-built CLI export, enable them explicitly:
 java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar \
   org.linkedbuildingdata.ifc2lbd.IFCtoLBDConverter_CLI \
   --hasBuildingElements=true --hasIfc_based_elements=false \
+  --target_file elements.ttl IFCtoLBD/src/main/resources/Duplex_A.ifc
+```
+
+**PowerShell:**
+
+```powershell
+java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar `
+  org.linkedbuildingdata.ifc2lbd.IFCtoLBDConverter_CLI `
+  --hasBuildingElements=true --hasIfc_based_elements=false `
   --target_file elements.ttl IFCtoLBD/src/main/resources/Duplex_A.ifc
 ```
 
@@ -138,6 +198,13 @@ Package and start the desktop:
 java -jar IFCtoLBD_Desktop_2026/target/IFCtoLBD-Desktop_Java_21.jar
 ```
 
+**PowerShell:**
+
+```powershell
+.\mvnw.cmd -pl IFCtoLBD_Desktop_2026 -am package -DskipTests
+java -jar IFCtoLBD_Desktop_2026/target/IFCtoLBD-Desktop_Java_21.jar
+```
+
 Keep `IFCtoLBD-Desktop_Java_21_lib` beside the desktop JAR. The distribution copies
 runtime dependencies into that folder. The desktop entry point is
 `org.linkedbuildingdata.ifc2lbd.desktop.Main`.
@@ -147,6 +214,12 @@ JDK that provides `jpackage` and run:
 
 ```sh
 ./mvnw clean verify -pl IFCtoLBD_Desktop_2026 -am -Pruntime-image -DskipTests
+```
+
+**PowerShell:**
+
+```powershell
+.\mvnw.cmd clean verify -pl IFCtoLBD_Desktop_2026 -am -Pruntime-image -DskipTests
 ```
 
 The result is under `IFCtoLBD_Desktop_2026/target/runtime-image`. Build it once
@@ -187,6 +260,12 @@ Generate fresh converter Javadoc after installing its companion modules:
 ./mvnw -f IFCtoLBD/pom.xml javadoc:javadoc
 ```
 
+**PowerShell:**
+
+```powershell
+.\mvnw.cmd -f IFCtoLBD/pom.xml javadoc:javadoc
+```
+
 Open the generated `index.html` under `IFCtoLBD/target/site/apidocs` or
 `IFCtoLBD/target/reports/apidocs`, depending on the Maven Javadoc plugin version.
 
@@ -223,6 +302,16 @@ npm --prefix LBDBabylon run build
 npm --prefix LBDBabylon run dev
 ```
 
+**PowerShell:**
+
+```powershell
+npm.cmd --prefix LBDBabylon ci
+npm.cmd --prefix LBDBabylon run check
+npm.cmd --prefix LBDBabylon test
+npm.cmd --prefix LBDBabylon run build
+npm.cmd --prefix LBDBabylon run dev
+```
+
 Movement classification is allowlisted from RDF types. Physical products can
 block the walker; slabs, floors, ramps, stairs, landings, and coverings can be
 walkable. Spaces, openings, voids, spatial containers, annotations, and unknown
@@ -255,6 +344,15 @@ npm --prefix IFCtoLBD_OpenAPI_Node_js ci
 npm --prefix IFCtoLBD_OpenAPI_Node_js run build:converter
 npm --prefix IFCtoLBD_OpenAPI_Node_js test
 npm --prefix IFCtoLBD_OpenAPI_Node_js start
+```
+
+**PowerShell:**
+
+```powershell
+npm.cmd --prefix IFCtoLBD_OpenAPI_Node_js ci
+npm.cmd --prefix IFCtoLBD_OpenAPI_Node_js run build:converter
+npm.cmd --prefix IFCtoLBD_OpenAPI_Node_js test
+npm.cmd --prefix IFCtoLBD_OpenAPI_Node_js start
 ```
 
 Open <http://127.0.0.1:8080/docs/> for the interactive OpenAPI documentation.
@@ -532,6 +630,14 @@ the class and all of its methods remain visible in the JUnit result tree.
   -Dsurefire.failIfNoSpecifiedTests=false test
 ```
 
+**PowerShell:**
+
+```powershell
+.\mvnw.cmd -pl IFCtoLBD -am `
+  -Dtest=ReleaseTests `
+  -Dsurefire.failIfNoSpecifiedTests=false test
+```
+
 In Eclipse, first use **Maven > Update Project** after pulling dependency
 changes, then use **Run As > JUnit Test** on `ReleaseTests.java`. Eclipse does
 not need a Maven profile or VM argument, and the JUnit view lists the selected
@@ -594,11 +700,24 @@ cannot start. The existing geometry setup uses IfcOpenShell 0.8.5:
 python -m pip install ifcopenshell==0.8.5
 ```
 
+**PowerShell:**
+
+```powershell
+python -m pip install ifcopenshell==0.8.5
+```
+
 On Windows, you can use `py -3 -m pip install ifcopenshell==0.8.5`. To select a
 particular Python environment, put the system property **before** `-jar` or `-cp`:
 
 ```sh
 java -Difctolbd.ifcopenshell.python=/absolute/path/to/python \
+  -jar IFCtoLBD_Desktop_2026/target/IFCtoLBD-Desktop_Java_21.jar
+```
+
+**PowerShell:**
+
+```powershell
+java '-Difctolbd.ifcopenshell.python=C:\path\to\python.exe' `
   -jar IFCtoLBD_Desktop_2026/target/IFCtoLBD-Desktop_Java_21.jar
 ```
 
@@ -645,6 +764,12 @@ The converter POM also has a `native` profile for GraalVM. After installing the
 core modules, use GraalVM for JDK 21 and the native build tools:
 
 ```sh
+mvn -f IFCtoLBD/pom.xml -Pnative -DskipTests package
+```
+
+**PowerShell:**
+
+```powershell
 mvn -f IFCtoLBD/pom.xml -Pnative -DskipTests package
 ```
 

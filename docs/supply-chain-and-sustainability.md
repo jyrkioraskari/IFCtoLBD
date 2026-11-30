@@ -45,6 +45,20 @@ java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar \
   model.ifc
 ```
 
+**PowerShell:**
+
+```powershell
+java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar `
+  org.linkedbuildingdata.ifc2lbd.IFCtoLBDConverter_CLI `
+  --profile supply-chain `
+  --etim-dictionary https://identifier.buildingsmart.org/uri/etim/etim/9.0 `
+  --classification-cache .ifctolbd/classification-cache `
+  --load-etim-metadata `
+  --load-etim EC000005 `
+  --target_file enriched.trig --hasTriG `
+  model.ifc
+```
+
 `--load-etim` and `--load-etim-candidates IfcDoor` may be repeated. Omit every `--load-etim*`
 option to perform a cache-only conversion. `--classification-cache-version` can isolate separately
 managed cache snapshots; otherwise it is derived from the ETIM dictionary edition. Use `--hasTriG`
@@ -71,6 +85,22 @@ java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar \
   model.ifc
 ```
 
+**PowerShell:**
+
+```powershell
+java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar `
+  org.linkedbuildingdata.ifc2lbd.IFCtoLBDConverter_CLI `
+  --profile supply-chain `
+  --etim-dictionary https://identifier.buildingsmart.org/uri/etim/etim/10.0 `
+  --classification-cache .ifctolbd/classification-cache `
+  --classification-cache-version bsdd-etim-10 `
+  --load-etim-metadata `
+  --load-etim-candidates IfcDoor `
+  --suggest-etim `
+  --target_file door-suggestions.ttl `
+  model.ifc
+```
+
 For a later offline conversion, omit the three `--load-etim*` options but keep
 the same dictionary URI, cache directory, and cache version:
 
@@ -83,6 +113,20 @@ java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar \
   --classification-cache-version bsdd-etim-10 \
   --suggest-etim \
   --target_file door-suggestions.ttl \
+  model.ifc
+```
+
+**PowerShell:**
+
+```powershell
+java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar `
+  org.linkedbuildingdata.ifc2lbd.IFCtoLBDConverter_CLI `
+  --profile supply-chain `
+  --etim-dictionary https://identifier.buildingsmart.org/uri/etim/etim/10.0 `
+  --classification-cache .ifctolbd/classification-cache `
+  --classification-cache-version bsdd-etim-10 `
+  --suggest-etim `
+  --target_file door-suggestions.ttl `
   model.ifc
 ```
 

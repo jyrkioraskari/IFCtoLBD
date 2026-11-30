@@ -147,6 +147,13 @@ npm --prefix LBDBabylon ci
 npm --prefix LBDBabylon run dev
 ```
 
+**PowerShell:**
+
+```powershell
+npm.cmd --prefix LBDBabylon ci
+npm.cmd --prefix LBDBabylon run dev
+```
+
 Open the Vite URL shown in the terminal, then choose **Upload LBD Turtle file**
 or drop a `.ttl` file into the viewport. Use an IFCtoLBD conversion with
 geometry enabled (`--hasGeometry`) to produce embedded renderable OBJ geometry,
@@ -173,10 +180,23 @@ python -m pip install -e ProductExtractor
 product-extractor --input model.ttl --output elements.json
 ```
 
+**PowerShell:**
+
+```powershell
+python -m pip install -e ProductExtractor
+product-extractor --input model.ttl --output elements.json
+```
+
 Filter the result with `--types Wall,Slab`, inspect the available types with
 `--list-types`, or start the browser-local interface:
 
 ```sh
+product-extractor --web --input model.ttl
+```
+
+**PowerShell:**
+
+```powershell
 product-extractor --web --input model.ttl
 ```
 

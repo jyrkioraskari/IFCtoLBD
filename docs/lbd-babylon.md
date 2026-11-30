@@ -33,6 +33,13 @@ npm --prefix LBDBabylon ci
 npm --prefix LBDBabylon run dev
 ```
 
+**PowerShell:**
+
+```powershell
+npm.cmd --prefix LBDBabylon ci
+npm.cmd --prefix LBDBabylon run dev
+```
+
 Open the local Vite URL. Select **Upload LBD Turtle file** or drop a `.ttl` file
 into the viewport.
 
@@ -214,6 +221,14 @@ and opening/void. Run the viewer checks with:
 npm --prefix LBDBabylon run check
 npm --prefix LBDBabylon test
 npm --prefix LBDBabylon run build
+```
+
+**PowerShell:**
+
+```powershell
+npm.cmd --prefix LBDBabylon run check
+npm.cmd --prefix LBDBabylon test
+npm.cmd --prefix LBDBabylon run build
 ```
 
 The semantic classification tests ensure spaces and voids cannot regress into

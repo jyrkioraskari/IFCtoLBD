@@ -37,6 +37,19 @@ java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar \
   --target_file building.ttl model.ifc
 ```
 
+**PowerShell:**
+
+```powershell
+java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar `
+  org.linkedbuildingdata.ifc2lbd.IFCtoLBDConverter_CLI `
+  --profile evidence `
+  --inspect-element '2O2Fr$t4X7Zf8NOew3FLOH' `
+  --retrieval-limit 200 `
+  --retrieval-output wall.json `
+  --provenance-output building.provenance.ttl `
+  --target_file building.ttl model.ifc
+```
+
 Find criteria use `--find-element`, `--find-type`, and `--find-location`.
 `--linked-records` retrieves only separate link records. Use one focused task per
 invocation. For existing RDF, `GraphRetrieval_CLI` accepts `--data`, optional

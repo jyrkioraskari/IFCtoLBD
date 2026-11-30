@@ -20,6 +20,12 @@ Python with the resulting Turtle file. This step needs no JVM or converter wrapp
 python -m pip install rdflib
 ```
 
+**PowerShell:**
+
+```powershell
+python -m pip install rdflib
+```
+
 Save the following as `query_lbd.py` beside `model_LBD.ttl`, adapting the filename:
 
 ```python
@@ -51,6 +57,12 @@ Java installation ([install Java 21 if needed](quick-start.md#install-java-21-fo
 JAR and its dependencies, and the wrapper from this checkout.
 
 ```sh
+python -m pip install JPype1 rdflib
+```
+
+**PowerShell:**
+
+```powershell
 python -m pip install JPype1 rdflib
 ```
 

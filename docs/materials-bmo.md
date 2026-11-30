@@ -19,6 +19,17 @@ java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar \
   model.ifc
 ```
 
+**PowerShell:**
+
+```powershell
+java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar `
+  org.linkedbuildingdata.ifc2lbd.IFCtoLBDConverter_CLI `
+  --profile materials-bmo `
+  --url https://example.com/building/ `
+  --target_file materials.ttl `
+  model.ifc
+```
+
 Turtle is the merged data view. To retain the named product, property,
 diagnostics, validation, and manifest graphs, use a TriG output instead:
 
@@ -29,6 +40,18 @@ java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar \
   --url https://example.com/building/ \
   --target_file materials.trig \
   --hasTriG \
+  model.ifc
+```
+
+**PowerShell:**
+
+```powershell
+java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar `
+  org.linkedbuildingdata.ifc2lbd.IFCtoLBDConverter_CLI `
+  --profile materials-bmo `
+  --url https://example.com/building/ `
+  --target_file materials.trig `
+  --hasTriG `
   model.ifc
 ```
 

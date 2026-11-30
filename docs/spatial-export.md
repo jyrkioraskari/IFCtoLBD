@@ -32,6 +32,15 @@ java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar \
   --list-spatial-areas IFCtoLBD/src/test/resources/spatial-export.ifc
 ```
 
+**PowerShell:**
+
+```powershell
+.\mvnw.cmd -pl IFCtoLBD -am package -DskipTests
+java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar `
+  org.linkedbuildingdata.ifc2lbd.IFCtoLBDConverter_CLI `
+  --list-spatial-areas IFCtoLBD/src/test/resources/spatial-export.ifc
+```
+
 The first column is the IFC GlobalId; the fourth is the LBD IRI. Either can be
 passed to `--spatial-area`. This command exports the first room to one `.ttl`:
 
@@ -39,6 +48,15 @@ passed to `--spatial-area`. This command exports the first room to one `.ttl`:
 java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar \
   org.linkedbuildingdata.ifc2lbd.IFCtoLBDConverter_CLI \
   --spatial-area '0a_eccWETBGuaG6k73bRTn' --target_file room.ttl \
+  IFCtoLBD/src/test/resources/spatial-export.ifc
+```
+
+**PowerShell:**
+
+```powershell
+java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar `
+  org.linkedbuildingdata.ifc2lbd.IFCtoLBDConverter_CLI `
+  --spatial-area '0a_eccWETBGuaG6k73bRTn' --target_file room.ttl `
   IFCtoLBD/src/test/resources/spatial-export.ifc
 ```
 
@@ -57,6 +75,23 @@ java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar \
   --spatial-area '0a_eccWETBGuaG6k73bRTn' \
   --spatial-area '05lSSY7kbDBPXHS0APVQBl' \
   --spatial-format TRIG --target_file rooms.trig \
+  IFCtoLBD/src/test/resources/spatial-export.ifc
+```
+
+**PowerShell:**
+
+```powershell
+java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar `
+  org.linkedbuildingdata.ifc2lbd.IFCtoLBDConverter_CLI `
+  --spatial-area '0a_eccWETBGuaG6k73bRTn' `
+  --spatial-area '05lSSY7kbDBPXHS0APVQBl' `
+  --target_file rooms.zip IFCtoLBD/src/test/resources/spatial-export.ifc
+
+java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar `
+  org.linkedbuildingdata.ifc2lbd.IFCtoLBDConverter_CLI `
+  --spatial-area '0a_eccWETBGuaG6k73bRTn' `
+  --spatial-area '05lSSY7kbDBPXHS0APVQBl' `
+  --spatial-format TRIG --target_file rooms.trig `
   IFCtoLBD/src/test/resources/spatial-export.ifc
 ```
 

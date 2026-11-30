@@ -33,6 +33,14 @@ java -version
 mvn -version
 ```
 
+**PowerShell:**
+
+```powershell
+node --version
+java -version
+mvn -version
+```
+
 On Windows, install the Node dependencies on Windows. Do not copy
 `node_modules` from Linux or macOS: `java-bridge` installs a platform-specific
 native package.
@@ -48,6 +56,15 @@ npm --prefix IFCtoLBD_MCP run check
 npm --prefix IFCtoLBD_MCP run smoke
 ```
 
+**PowerShell:**
+
+```powershell
+npm.cmd --prefix IFCtoLBD_MCP ci
+npm.cmd --prefix IFCtoLBD_MCP run build:converter
+npm.cmd --prefix IFCtoLBD_MCP run check
+npm.cmd --prefix IFCtoLBD_MCP run smoke
+```
+
 `build:converter` builds the required Maven modules and places one shaded
 distribution at `IFCtoLBD_MCP/lib/ifctolbd-converter.jar`. The MCP server uses
 that JAR only; it does not scan directories for loose dependencies.
@@ -58,6 +75,12 @@ exits. You can also run a readable demonstration:
 
 ```sh
 npm --prefix IFCtoLBD_MCP run demo
+```
+
+**PowerShell:**
+
+```powershell
+npm.cmd --prefix IFCtoLBD_MCP run demo
 ```
 
 The demo uses the bundled `Duplex_A.ifc` and writes
@@ -465,6 +488,13 @@ npm --prefix IFCtoLBD_MCP run check
 node /absolute/path/to/IFCtoLBD/IFCtoLBD_MCP/src/server.js
 ```
 
+**PowerShell:**
+
+```powershell
+npm.cmd --prefix IFCtoLBD_MCP run check
+node C:\path\to\IFCtoLBD\IFCtoLBD_MCP\src\server.js
+```
+
 The second command waits silently for MCP input when startup succeeds; press
 Ctrl+C to stop it. Check the client's MCP logs for a missing `node` executable
 or malformed JSON.
@@ -478,6 +508,13 @@ npm --prefix IFCtoLBD_MCP run build:converter
 npm --prefix IFCtoLBD_MCP run test:integration
 ```
 
+**PowerShell:**
+
+```powershell
+npm.cmd --prefix IFCtoLBD_MCP run build:converter
+npm.cmd --prefix IFCtoLBD_MCP run test:integration
+```
+
 The server reports the converter version from the shaded JAR manifest. Set
 `IFCTOLBD_CONVERTER_JAR` only when deliberately testing another single shaded
 distribution.
@@ -489,6 +526,12 @@ the target operating system:
 
 ```sh
 npm --prefix IFCtoLBD_MCP ci
+```
+
+**PowerShell:**
+
+```powershell
+npm.cmd --prefix IFCtoLBD_MCP ci
 ```
 
 Ask the assistant to call `ifctolbd_runtime_info`, or run the demo, to inspect
@@ -522,6 +565,15 @@ npm --prefix IFCtoLBD_MCP run check
 npm --prefix IFCtoLBD_MCP run smoke
 npm --prefix IFCtoLBD_MCP run test:integration
 npm --prefix IFCtoLBD_MCP run test:evidence
+```
+
+**PowerShell:**
+
+```powershell
+npm.cmd --prefix IFCtoLBD_MCP run check
+npm.cmd --prefix IFCtoLBD_MCP run smoke
+npm.cmd --prefix IFCtoLBD_MCP run test:integration
+npm.cmd --prefix IFCtoLBD_MCP run test:evidence
 ```
 
 See the [MCP package README](https://github.com/jyrkioraskari/IFCtoLBD/blob/master/IFCtoLBD_MCP/README.md)

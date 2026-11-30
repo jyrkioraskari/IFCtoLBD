@@ -14,7 +14,11 @@ Run the checked [getting-started examples](../examples/getting-started/README.md
 for a conversion whose answer you can compare with the bundled expected result.
 That guide includes complete PowerShell commands.
 
-## Translate commands in the other guides
+## PowerShell command details
+
+The guides show PowerShell commands beside their Unix shell examples. Use the
+PowerShell block in the same guide for a copyable command. The notes below
+explain syntax when adapting another command.
 
 Commands such as `java`, `node`, and `python` work in PowerShell with the same
 arguments. Use `npm.cmd` for npm examples; it avoids the `npm.ps1` execution

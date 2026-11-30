@@ -12,6 +12,13 @@ Build and run from the repository root:
 java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar examples.BimSensorIntegrationExample
 ```
 
+**PowerShell:**
+
+```powershell
+.\mvnw.cmd -pl IFCtoLBD -am package -DskipTests
+java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar examples.BimSensorIntegrationExample
+```
+
 On Windows, run from the repository root in PowerShell with Java 21 on `PATH`:
 
 ```powershell

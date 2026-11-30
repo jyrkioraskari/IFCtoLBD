@@ -46,6 +46,12 @@ directory, then run:
 java -jar IFCtoLBD-Desktop_Java_21.jar
 ```
 
+**PowerShell:**
+
+```powershell
+java -jar IFCtoLBD-Desktop_Java_21.jar
+```
+
 Keep the accompanying `IFCtoLBD-Desktop_Java_21_lib` folder next to the JAR.
 
 ## Install Java 21 for the JAR route
@@ -53,6 +59,12 @@ Keep the accompanying `IFCtoLBD-Desktop_Java_21_lib` folder next to the JAR.
 First open a terminal (PowerShell or Command Prompt on Windows) and check:
 
 ```sh
+java -version
+```
+
+**PowerShell:**
+
+```powershell
 java -version
 ```
 

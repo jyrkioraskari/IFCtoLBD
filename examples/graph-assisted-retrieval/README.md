@@ -17,6 +17,13 @@ npm --prefix IFCtoLBD_MCP run build:converter
 node examples/graph-assisted-retrieval/run-evaluation.mjs
 ```
 
+**PowerShell:**
+
+```powershell
+npm.cmd --prefix IFCtoLBD_MCP run build:converter
+node examples/graph-assisted-retrieval/run-evaluation.mjs
+```
+
 The same commands work in Windows PowerShell from the repository root:
 
 ```powershell

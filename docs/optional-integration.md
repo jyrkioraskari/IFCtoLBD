@@ -21,6 +21,16 @@ java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar \
   --target_file building.ttl model.ifc
 ```
 
+**PowerShell:**
+
+```powershell
+java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar `
+  org.linkedbuildingdata.ifc2lbd.IFCtoLBDConverter_CLI `
+  --identifier-policy STABLE_PROJECT `
+  --project-namespace https://example.org/projects/campus-a `
+  --target_file building.ttl model.ifc
+```
+
 The stable element IRI is `<project-namespace>/ifc-globalid/<encoded-global-id>`. The GlobalId is encoded
 as UTF-8 with RFC 3986 percent encoding (uppercase hexadecimal); no name, geometry, file name, order, or
 STEP line number participates. Different namespaces therefore separate identical GlobalIds.
@@ -46,9 +56,23 @@ and `recordedAt`. Temporal values use ISO-8601 instants. CSV aliases
 the conversion receiving the mapping; no registry lookup or cross-model GlobalId search occurs.
 
 ```sh
---link-mapping links.json \
---link-output building.links.ttl \
---link-report building.links-report.ttl
+java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar \
+  org.linkedbuildingdata.ifc2lbd.IFCtoLBDConverter_CLI \
+  --link-mapping links.json \
+  --link-output building.links.ttl \
+  --link-report building.links-report.ttl \
+  --target_file building.ttl model.ifc
+```
+
+**PowerShell:**
+
+```powershell
+java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar `
+  org.linkedbuildingdata.ifc2lbd.IFCtoLBDConverter_CLI `
+  --link-mapping links.json `
+  --link-output building.links.ttl `
+  --link-report building.links-report.ttl `
+  --target_file building.ttl model.ifc
 ```
 
 The source conversion graph is unchanged. The link graph preserves legitimate multiple predicates and
@@ -99,10 +123,25 @@ native converter or network service. Java callers use
 For CLI export, select both a content-addressed directory and its public IRI:
 
 ```sh
---profile geometry-external \
---geometry-artifact-directory geometry \
---geometry-artifact-base-uri https://example.org/models/a/geometry/ \
---geometry-artifact-format GLB
+java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar \
+  org.linkedbuildingdata.ifc2lbd.IFCtoLBDConverter_CLI \
+  --profile geometry-external \
+  --geometry-artifact-directory geometry \
+  --geometry-artifact-base-uri https://example.org/models/a/geometry/ \
+  --geometry-artifact-format GLB \
+  --target_file building.ttl model.ifc
+```
+
+**PowerShell:**
+
+```powershell
+java -cp IFCtoLBD_MCP/lib/ifctolbd-converter.jar `
+  org.linkedbuildingdata.ifc2lbd.IFCtoLBDConverter_CLI `
+  --profile geometry-external `
+  --geometry-artifact-directory geometry `
+  --geometry-artifact-base-uri https://example.org/models/a/geometry/ `
+  --geometry-artifact-format GLB `
+  --target_file building.ttl model.ifc
 ```
 
 The format option may be repeated. MCP `load_ifc` accepts `geometryFormats` with `OBJ`, `GLB`, or `GLTF`.
