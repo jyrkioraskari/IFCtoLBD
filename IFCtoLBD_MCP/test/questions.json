@@ -1,0 +1,48 @@
+{
+  "fixture": "IFCtoLBD/src/test/resources/Duplex_A.ifc",
+  "sha256": "d2ea51456740ccd45db7b542a080666fcbaeb1cc6c9b47fe909fee5add8c12a5",
+  "converterVersion": "2.56.0",
+  "profile": "evidence",
+  "questions": [
+    {
+      "id": "storey-door-count",
+      "question": "How many distinct doors are recorded on Level 1?",
+      "operation": "count_elements_by_storey",
+      "expected": 6,
+      "independentEvidence": "IFC #133 is Level 1. Its IfcRelContainedInSpatialStructure includes six IFCDOOR entities: #15111, #15142, #16009, #16040, #23802, #23833."
+    },
+    {
+      "id": "storey-door-fire-rating",
+      "question": "Which doors on Level 1 have a recorded Pset_DoorCommon.FireRating?",
+      "operation": "filter_elements_by_property",
+      "expectedCount": 6,
+      "independentEvidence": "The six contained doors each have an IfcRelDefinesByProperties to Pset_DoorCommon with FireRating. The IFC literal is 'Fire Rating', a textual placeholder rather than a verified resistance class."
+    },
+    {
+      "id": "room-route",
+      "question": "Which door connects Foyer A101 to Bathroom 1 A104?",
+      "operation": "route_rooms",
+      "expectedConnectorGuid": "1hOSvn6df7F8_7GcBWlS8Z",
+      "independentEvidence": "IFC #16009 is a door; IfcRelSpaceBoundary #49604 relates it to space #196 (A101) and #49647 relates it to space #1503 (A104)."
+    },
+    {
+      "id": "appendix-c-door-rating",
+      "question": "What is the recorded fire rating of door 1hOSvn6df7F8_7GcBWlS8Z?",
+      "operation": "get_property_evidence",
+      "expected": "Fire Rating",
+      "scope": "Applicable Appendix C property lookup. This is a placeholder literal; compliance is not inferred."
+    },
+    {
+      "id": "appendix-c-direct-rooms",
+      "question": "Are A101 and A104 directly connected?",
+      "operation": "route_rooms",
+      "expectedTransitions": 1,
+      "scope": "Applicable Appendix C direct connection scenario, using GUIDs because room names need not be unique."
+    }
+  ],
+  "outsideScope": [
+    "Appendix C building height and storey elevation questions need additional attribute operations or SPARQL.",
+    "Appendix C code-compliance and evacuation questions need door operation, access rules, and code data beyond topology.",
+    "Appendix C spatial extent questions need geometric analysis; a bounding box cannot prove traversability."
+  ]
+}

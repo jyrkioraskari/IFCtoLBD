@@ -267,6 +267,8 @@ public class IFCtoLBDController implements Initializable, FxInterface {
 
 	@FXML
 	private Button exportSpatialButton;
+	@FXML
+	private Button exportBomButton;
 
 	@FXML
 	private Button basicConvert2RDFButton;
@@ -2681,6 +2683,7 @@ public class IFCtoLBDController implements Initializable, FxInterface {
 		setRunButtonReady(this.convert2RDFButton, ready);
 		setRunButtonReady(this.basicConvert2RDFButton, ready);
 		if (this.exportSpatialButton != null) this.exportSpatialButton.setDisable(!ready);
+		if (this.exportBomButton != null) this.exportBomButton.setDisable(!ready);
 		if (ready) {
 			setSelectIfcDefault(false);
 		}
@@ -2706,6 +2709,15 @@ public class IFCtoLBDController implements Initializable, FxInterface {
 		new SpatialExportDialog((Stage) this.exportSpatialButton.getScene().getWindow(),
 				java.nio.file.Path.of(settings.ifcFileName()), settings.baseUri(), settings.propsLevel(),
 				settings.hasPropertiesBlankNodes(), properties, selectedElementTypes(), selectedPropertySets()).show();
+	}
+
+	@FXML
+	private void exportBillOfMaterials() {
+		ConversionSettings settings = currentSettings();
+		if (settings.ifcFileName() == null) return;
+		new BomExportDialog((Stage) this.exportBomButton.getScene().getWindow(),
+				java.nio.file.Path.of(settings.ifcFileName()), settings.baseUri(), settings.propsLevel(),
+				settings.hasPropertiesBlankNodes(), selectedElementTypes(), selectedPropertySets()).show();
 	}
 
 	private static void setRunButtonReady(Button button, boolean ready) {

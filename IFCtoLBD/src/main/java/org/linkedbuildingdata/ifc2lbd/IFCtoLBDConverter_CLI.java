@@ -176,6 +176,21 @@ public class IFCtoLBDConverter_CLI implements Callable<Integer> {
 	@Option(names = "--profile", description = "Named conversion profile (for example core, properties-opm, materials-bmo).")
 	private Optional<String> profile;
 
+	@Option(names = "--ebom-profile", description = "Versioned local E-BOM mapping profile JSON.")
+	private Optional<Path> ebomProfile;
+
+	@Option(names = "--ebom-output", description = "Write an E-BOM ZIP containing JSON, CSV, RDF and a manifest.")
+	private Optional<Path> ebomOutput;
+
+	@Option(names = "--mbom-catalogue", description = "Versioned local article catalogue JSON for draft M-BOM proposals.")
+	private Optional<Path> mbomCatalogue;
+
+	@Option(names = "--mbom-approvals", description = "Reviewed article selections JSON keyed to the E-BOM revision.")
+	private Optional<Path> mbomApprovals;
+
+	@Option(names = "--mbom-rules", description = "Project support rules JSON for installation items.")
+	private Optional<Path> mbomRules;
+
 	@Option(names = "--validate", arity = "0..1", fallbackValue = "true", description = "Run all standard SHACL validation packs.")
 	private Optional<Boolean> validate;
 
@@ -306,8 +321,10 @@ public class IFCtoLBDConverter_CLI implements Callable<Integer> {
 
 		String outputFile = target_file.orElseGet(() -> ifc_filename.replaceFirst("(?i)\\.(?:ifc(?:zip|xml|json)?|xml|json)$", "")
 				+ (namedGraphs.orElse(false) ? ".trig" : exportJSON.orElse(false) ? ".jsonld" : ".ttl"));
-		System.out.println("Target is: " + outputFile);
 		classificationResolver = prepareClassificationResolver();
+		if (ebomProfile.isPresent() || ebomOutput.isPresent() || mbomCatalogue.isPresent()
+				|| mbomApprovals.isPresent() || mbomRules.isPresent()) return bomWorkflow(ifcFile);
+		System.out.println("Target is: " + outputFile);
 		if (previousIfc.isPresent()) return compareRevisions(ifcFile, Path.of(outputFile));
 		if (listSpatialAreas || !spatialAreas.isEmpty()) return spatialWorkflow(ifcFile, outputFile);
 		if (geometryArtifactDirectory.isPresent() != geometryArtifactBaseUri.isPresent())
@@ -331,6 +348,33 @@ public class IFCtoLBDConverter_CLI implements Callable<Integer> {
 				runSavedQuery(result.getModel());
 				runFocusedRetrieval(result);
 			}
+		}
+		return 0;
+	}
+
+	private int bomWorkflow(File ifcFile) throws Exception {
+		if (ebomProfile.isEmpty() || ebomOutput.isEmpty())
+			throw new IllegalArgumentException("--ebom-profile and --ebom-output are required together");
+		if ((mbomApprovals.isPresent() || mbomRules.isPresent()) && mbomCatalogue.isEmpty())
+			throw new IllegalArgumentException("M-BOM approvals and rules require --mbom-catalogue");
+		ConversionRequest request = createRequest(ifcFile);
+		request.getProperties().setHasBuildingElements(true);
+		request.getProperties().setHasBuildingProperties(true);
+		request.getProperties().setHasNonLBDElement(true);
+		request.getProperties().setIfcZones(true);
+		try (ConversionSession session = new ConversionSession(staging.orElse(ConversionSession.Storage.MEMORY));
+				IFCtoLBDConverter converter = new IFCtoLBDConverter(session,
+						uriBase.orElse("https://lbd.example.com/"), hasPropertiesBlankNodes.orElse(false), props_level.orElse(1))) {
+			BomProfile mapping = BomProfile.read(ebomProfile.get());
+			EngineeringBom bom = converter.exportBillOfMaterials(request, mapping);
+			ManufacturingBom manufacturing = mbomCatalogue.isEmpty() ? null : ManufacturingBom.enrich(bom,
+					ManufacturingBom.Catalogue.read(mbomCatalogue.get()),
+					mbomApprovals.isEmpty() ? null : ManufacturingBom.Approvals.read(mbomApprovals.get()),
+					mbomRules.isEmpty() ? null : ManufacturingBom.Rules.read(mbomRules.get()),
+					mapping.technicalTolerances(), mapping.allowedSuppliers());
+			bom.writeZip(ebomOutput.get(), manufacturing);
+			System.out.println("E-BOM: " + ebomOutput.get() + " (" + bom.occurrences().size()
+					+ " occurrences, " + bom.rollups().size() + " roll-ups; readiness " + bom.readiness() + ")");
 		}
 		return 0;
 	}

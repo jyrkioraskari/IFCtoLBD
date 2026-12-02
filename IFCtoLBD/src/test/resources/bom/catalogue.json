@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0",
+  "version": "2026-12-pilot",
+  "packRoundingScope": "requirement",
+  "articles": [
+    {"supplier":"Example Oy","articleId":"D160","gtin":null,"designCode":"HVAC-DUCT-160","technical":{"diameter":"160"},"technicalUnits":{"diameter":"mm"},"unit":"m","packSize":3},
+    {"supplier":"Example Oy","articleId":"B160","gtin":null,"designCode":"HVAC-BEND-160","technical":{"diameter":"160"},"technicalUnits":{"diameter":"mm"},"unit":"piece","packSize":5},
+    {"supplier":"Example Oy","articleId":"B200","gtin":null,"designCode":"HVAC-BEND-160","technical":{"diameter":"200"},"technicalUnits":{"diameter":"mm"},"unit":"piece","packSize":5},
+    {"supplier":"Example Oy","articleId":"S1","gtin":null,"designCode":"HVAC-SUPPORT","technical":{},"technicalUnits":{},"unit":"piece","packSize":10}
+  ]
+}

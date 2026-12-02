@@ -5,6 +5,9 @@ Windows PowerShell commands: [run the examples on Windows](windows-powershell.md
 [Documentation home](README.md) · Related: [Using the triples](using-triples.md),
 [Development](development.md)
 
+For loaded-model door inventory, recorded-property filtering, quantities, and
+opt-in room routes, see [query tools and worked examples](query-tools.md).
+
 The IFCtoLBD Model Context Protocol (MCP) server lets an MCP-compatible AI
 assistant call the converter as a set of tools. You can ask the assistant to
 summarize an IFC model, inspect elements and properties, run SPARQL queries,

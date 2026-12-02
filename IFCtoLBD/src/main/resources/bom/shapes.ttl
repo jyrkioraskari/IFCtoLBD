@@ -1,0 +1,11 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix bom: <https://w3id.org/ifctolbd/bom#> .
+
+bom:EngineeringLineShape a sh:NodeShape ;
+  sh:targetClass bom:EngineeringLine ;
+  sh:property [ sh:path bom:sourceOccurrence ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+  sh:property [ sh:path bom:globalId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ] .
+
+bom:ManufacturingLineShape a sh:NodeShape ;
+  sh:targetClass bom:ManufacturingLine ;
+  sh:property [ sh:path bom:state ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ] .

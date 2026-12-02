@@ -10,8 +10,10 @@ that are not in that release.
 
 ## What can you do?
 
-- **Use the desktop app** to convert IFC to Turtle or JSON-LD, select export
-  content, query and validate the output, and preview exported geometry.
+- **Use the desktop app** to convert IFC to Turtle or JSON-LD and select export
+  content. The 2.56.0 development build also provides the checked **Query**
+  workflow; see the [desktop guide](quick-start.md#run) for its version and
+  preview and validation options.
 - **Use the triples** to explore building information. In your own applications,
   you can use LBD identifiers to link it to assets, products, sensors, or other
   datasets; creating those external links is a separate step from conversion.

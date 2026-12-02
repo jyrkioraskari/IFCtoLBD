@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0",
+  "decisions": [
+    {
+      "sourceRevision": "4dafd164cffd515bd32bb5fe4f663d7d7f5fc7602095c0bbb1dd4c5de4403899",
+      "requirementId": "urn:ifctolbd:ebom:4dafd164cffd515b:10CcCcCcCcCcCcCcCcCcCc",
+      "supplier": "Example Oy",
+      "articleId": "B160",
+      "decisionId": "pilot-review-1",
+      "reviewer": "Pilot reviewer"
+    }
+  ]
+}

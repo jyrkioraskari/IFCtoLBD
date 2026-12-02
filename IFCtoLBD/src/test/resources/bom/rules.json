@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "1.0",
+  "supports": [
+    {"id":"pilot-bend-support","version":"1.0.0","bendGlobalId":"10CcCcCcCcCcCcCcCcCcCc","leftHostGlobalId":"10AaAaAaAaAaAaAaAaAaAa","rightHostGlobalId":"10BbBbBbBbBbBbBbBbBbBb","designCode":"HVAC-SUPPORT"}
+  ]
+}

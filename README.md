@@ -1,5 +1,8 @@
 # IFCtoLBD
 
+[Export a bill of materials](docs/bill-of-materials.md) from IFC occurrences,
+with optional offline catalogue proposals for a draft manufacturing BOM.
+
 Development version 2.56.0 · Stable release used by the beginner guide: [2.49.0](https://github.com/jyrkioraskari/IFCtoLBD/releases/tag/2.49.0) · Free for all of us, forever.
 
 IFCtoLBD turns an IFC building model into **Linked Building Data (LBD)**: small
@@ -67,6 +70,9 @@ release 2.49.0; source-only 2.56.0 features are identified separately.
 The desktop and CLI names above are the exact names from release 2.49.0;
 source-built entries describe the development tree. New releases follow the
 [artifact naming policy](docs/development.md#artifact-names).
+
+For source-built door, property, quantity, and room-route questions without an
+AI client, use the [local query CLI and Java service](docs/query-tools.md).
 
 The [OneClick command line](OneClick/README.md#command-line-export) and
 [MCP tool](IFCtoLBD_MCP/README.md#oneclick-export) are separate opt-in paths.

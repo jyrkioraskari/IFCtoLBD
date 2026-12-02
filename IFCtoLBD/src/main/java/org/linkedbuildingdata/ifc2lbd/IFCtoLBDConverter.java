@@ -522,6 +522,26 @@ public class IFCtoLBDConverter extends IFCtoLBDConverterCore implements AutoClos
 		return result;
 	}
 
+	/** Converts an IFC file and returns a detached engineering bill of materials. */
+	public EngineeringBom exportBillOfMaterials(ConversionRequest request, BomProfile profile) {
+		try (ConversionResult result = convert(request)) {
+			var staging = getStagingDataset();
+			staging.begin(org.apache.jena.query.ReadWrite.READ);
+			try {
+				if (request.getProfile().map(conversionProfile -> !conversionProfile.modules().contains(BuiltInConversionModule.SUPPLY_CHAIN))
+						.orElse(true))
+					SupplyChainStage.enrichSupplyChain(staging.getDefaultModel(), this.ifcOWL,
+							this.lbd_product_output_model, this.lbd_property_output_model,
+							this.lbdResourceByIfcResource, request.getClassificationResolver(),
+							request.getEtimPropertyMappings());
+				return EngineeringBom.extract(request, profile, staging.getDefaultModel(), this.ifcOWL,
+						this.lbdResourceByIfcResource, result.getModel());
+			} finally {
+				staging.end();
+			}
+		}
+	}
+
 	private Map<String, List<Resource>> resourcesByGlobalId() {
 		var stagingDataset = getStagingDataset();
 		boolean ownsTransaction = !stagingDataset.isInTransaction();

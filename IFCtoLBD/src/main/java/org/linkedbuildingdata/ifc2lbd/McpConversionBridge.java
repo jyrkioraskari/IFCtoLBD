@@ -24,7 +24,29 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 public final class McpConversionBridge implements AutoCloseable {
 	private static final ObjectMapper JSON = new ObjectMapper();
 	private final ConversionSession session;
-	private final IFCtoLBDConverter converter;
+	private final ConnectivityConverter converter;
+
+	private static final class ConnectivityConverter extends IFCtoLBDConverter {
+		private boolean assessConnectivity;
+		private RoomConnectivityService connectivity;
+		private long connectivityDerivationNanos;
+		private SpatialAreaAnalysis.Result geometryEvidence;
+		private String geometryProblem;
+		private long geometryAnalysisNanos;
+		ConnectivityConverter(ConversionSession session, String baseUri, boolean blankNodes, int level) {
+			super(session, baseUri, blankNodes, level);
+		}
+		@Override protected void mapAdditionalIfcStructures(Model ifcModel) {
+			super.mapAdditionalIfcStructures(ifcModel);
+			if (assessConnectivity) {
+				long start = System.nanoTime();
+				connectivity = RoomConnectivityService.assess(ifcModel, this.ifcOWL,
+						this.lbd_general_output_model, this.lbdResourceByIfcResource,
+						geometryEvidence, geometryProblem);
+				connectivityDerivationNanos = System.nanoTime() - start;
+			}
+		}
+	}
 
 	public McpConversionBridge(String baseUri, boolean propertiesBlankNodes, int propertyLevel,
 			String artifactDirectory, String artifactBaseUri) {
@@ -32,7 +54,7 @@ public final class McpConversionBridge implements AutoCloseable {
 				? NoGeometryArtifactStore.INSTANCE
 				: new FileSystemGeometryArtifactStore(Path.of(artifactDirectory), URI.create(artifactBaseUri));
 		this.session = new ConversionSession(artifacts);
-		this.converter = new IFCtoLBDConverter(session, baseUri, propertiesBlankNodes, propertyLevel);
+		this.converter = new ConnectivityConverter(session, baseUri, propertiesBlankNodes, propertyLevel);
 	}
 
 	/** Reads the version from the converter JAR manifest, never from MCP configuration. */
@@ -59,6 +81,44 @@ public final class McpConversionBridge implements AutoCloseable {
 	public ConversionResult convert(String ifcFile, String profileId, String modelScope,
 			String[] validationPackIds, String identifierPolicy, String projectNamespace, String[] mappingFiles,
 			String[] geometryFormats) {
+		return convert(ifcFile, profileId, modelScope, validationPackIds, identifierPolicy, projectNamespace,
+				mappingFiles, geometryFormats, false);
+	}
+
+	/** Opt-in assessment uses the full IFC graph during conversion, before any scoped query. */
+	public ConversionResult convert(String ifcFile, String profileId, String modelScope,
+			String[] validationPackIds, String identifierPolicy, String projectNamespace, String[] mappingFiles,
+			String[] geometryFormats, boolean assessConnectivity) {
+		return convert(ifcFile, profileId, modelScope, validationPackIds, identifierPolicy,
+				projectNamespace, mappingFiles, geometryFormats, assessConnectivity, false);
+	}
+
+	/** Native solid fallback is an additional, explicitly requested local analysis. */
+	public ConversionResult convert(String ifcFile, String profileId, String modelScope,
+			String[] validationPackIds, String identifierPolicy, String projectNamespace, String[] mappingFiles,
+			String[] geometryFormats, boolean assessConnectivity, boolean geometryFallback) {
+		converter.assessConnectivity = assessConnectivity;
+		if (converter.connectivity != null) converter.connectivity.close();
+		converter.connectivity = null;
+		converter.connectivityDerivationNanos = 0;
+		converter.geometryEvidence = null;
+		converter.geometryProblem = null;
+		converter.geometryAnalysisNanos = 0;
+		if (geometryFallback && !assessConnectivity)
+			throw new IllegalArgumentException("geometryFallback requires assessConnectivity");
+		if (geometryFallback) {
+			long start = System.nanoTime();
+			try {
+				converter.geometryEvidence = SpatialAreaAnalysis.analyze(Path.of(ifcFile), 1.0);
+			} catch (java.io.IOException e) {
+				converter.geometryProblem = "geometry-analysis-unavailable";
+			} catch (InterruptedException e) {
+				Thread.currentThread().interrupt();
+				converter.geometryProblem = "geometry-analysis-interrupted";
+			} finally {
+				converter.geometryAnalysisNanos = System.nanoTime() - start;
+			}
+		}
 		ConversionRequest request = new ConversionRequest(ifcFile, profile(profileId));
 		if (modelScope != null && !modelScope.isBlank()) request = request.withModelScope(modelScope);
 		if (identifierPolicy != null && IdentifierPolicy.STABLE_PROJECT.name().equalsIgnoreCase(identifierPolicy))
@@ -84,6 +144,23 @@ public final class McpConversionBridge implements AutoCloseable {
 		return converter.convert(request);
 	}
 
+	public String routeRoomsJson(String from, String to) {
+		if (converter.connectivity == null) throw new IllegalStateException("Room connectivity was not assessed at load time");
+		return json(converter.connectivity.route(from, to));
+	}
+
+	public double roomConnectivityDerivationMilliseconds() {
+		return converter.connectivityDerivationNanos / 1_000_000.0;
+	}
+	public double roomGeometryAnalysisMilliseconds() {
+		return converter.geometryAnalysisNanos / 1_000_000.0;
+	}
+
+	public Model roomConnectivityModel() {
+		if (converter.connectivity == null) throw new IllegalStateException("Room connectivity was not assessed at load time");
+		return converter.connectivity.graph();
+	}
+
 	public ConversionDiff compare(ConversionResult previous, ConversionResult current) {
 		return new RevisionComparator().compare(previous, current);
 	}
@@ -91,6 +168,22 @@ public final class McpConversionBridge implements AutoCloseable {
 	/** Combined query view; provenance and validation remain separate resources. */
 	public Model dataModel(ConversionResult result) {
 		return result.getModel();
+	}
+
+	/** Typed read operations shared with non-MCP callers through ModelQuestionService. */
+	public String countElementsByStoreyJson(Model data, String storey, String elementType) {
+		return json(new ModelQuestionService(data).countByStorey(storey, elementType));
+	}
+
+	public String filterElementsByPropertyJson(Model data, String storey, String elementType,
+			String propertySet, String propertyName, int offset, int limit) {
+		return json(new ModelQuestionService(data).filterByProperty(storey, elementType,
+				propertySet, propertyName, offset, limit));
+	}
+
+	public String getQuantitiesJson(Model data, String element, String quantitySet, String quantityName,
+			int offset, int limit) {
+		return json(new ModelQuestionService(data).quantities(element, quantitySet, quantityName, offset, limit));
 	}
 
 	/** Shared deterministic retrieval used by thin MCP and HTTP adapters. */
@@ -229,5 +322,8 @@ public final class McpConversionBridge implements AutoCloseable {
 		throw new IllegalArgumentException("Unknown validation shape pack: " + id);
 	}
 
-	@Override public void close() { converter.close(); }
+	@Override public void close() {
+		if (converter.connectivity != null) converter.connectivity.close();
+		converter.close();
+	}
 }

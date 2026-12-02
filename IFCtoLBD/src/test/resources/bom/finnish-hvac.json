@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0",
+  "id": "finnish-hvac-example",
+  "version": "1.0.0",
+  "occurrencePrecedence": "occurrence",
+  "groupingDimensions": ["work-package"],
+  "workPackages": {
+    "10AaAaAaAaAaAaAaAaAaAa": "Apartment-A-ventilation",
+    "10BbBbBbBbBbBbBbBbBbBb": "Apartment-A-ventilation",
+    "10CcCcCcCcCcCcCcCcCcCc": "Apartment-A-ventilation"
+  },
+  "apartments": {
+    "10AaAaAaAaAaAaAaAaAaAa": "Apartment-A",
+    "10BbBbBbBbBbBbBbBbBbBb": "Apartment-A",
+    "10CcCcCcCcCcCcCcCcCcCc": "Apartment-A"
+  },
+  "items": [
+    {
+      "ifcClass": "IfcDuctSegment",
+      "designCodePaths": ["Pset_FinnishHVAC.DesignCode"],
+      "technicalPaths": {"diameter": "Pset_FinnishHVAC.Diameter"},
+      "requiredTechnicalFields": ["diameter"],
+      "quantityPath": "Qto_DuctSegmentBaseQuantities.NetLength",
+      "quantityUnit": "m"
+    },
+    {
+      "ifcClass": "IfcDuctFitting",
+      "designCodePaths": ["Pset_FinnishHVAC.DesignCode"],
+      "technicalPaths": {"diameter": "Pset_FinnishHVAC.Diameter"},
+      "requiredTechnicalFields": ["diameter"],
+      "quantityPath": "count",
+      "quantityUnit": "piece"
+    }
+  ]
+}

@@ -133,6 +133,7 @@
                                     </HBox>
                                     <Button fx:id="copyCommandLineButton" maxWidth="Infinity" mnemonicParsing="false" onAction="#copyCommandLine" styleClass="workflow-button" text="7  Copy command line" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="6" />
                                     <Button fx:id="exportSpatialButton" disable="true" maxWidth="Infinity" mnemonicParsing="false" onAction="#exportBySpaceOrZone" styleClass="workflow-button" text="Export by space or zone" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="7" />
+                                    <Button fx:id="exportBomButton" disable="true" maxWidth="Infinity" mnemonicParsing="false" onAction="#exportBillOfMaterials" styleClass="workflow-button" text="Export bill of materials" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="8" />
                                   </children>
                                 </GridPane>
                               </content>

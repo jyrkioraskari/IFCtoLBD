@@ -18,7 +18,8 @@ checking as an additional defense through `.mvn/jvm.config`; build environments
 must permit access to certificate revocation endpoints.
 [Follow the Java 21 installation guide](quick-start.md#install-java-21-for-the-jar-route)
 if you do not yet have a JDK. Point `JAVA_HOME` at the JDK, and check
-that Maven uses it with `mvn -version`. A JRE alone cannot compile the project.
+that the wrapper uses it with `./mvnw -version` (or `.\mvnw.cmd -version` in
+PowerShell). A JRE alone cannot compile the project.
 
 Java 21 is the single baseline for the root reactor and the separate Java,
 Scala, legacy OpenAPI, MCP, Python/JPype, and Maven example integrations. Their

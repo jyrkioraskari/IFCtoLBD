@@ -96,6 +96,28 @@ const TOOL_ERROR_CODES = Object.freeze([
   "RESOURCE_NOT_FOUND", "INTERNAL_ERROR"
 ]);
 
+const QUESTION_IDENTITY_SCHEMA = { type: "object", required: ["iri", "ifcGuid"],
+  properties: { iri: { type: "string" }, ifcGuid: { type: ["string", "null"] } } };
+const QUESTION_CLAIM_SCHEMA = { type: "object", required: ["propertySet", "propertyName", "lexicalValue"],
+  properties: {
+    propertySet: { type: "string" }, propertyName: { type: "string" }, lexicalValue: { type: "string" },
+    datatype: { type: ["string", "null"] }, unit: { type: ["string", "null"] },
+    sourceKind: { type: ["string", "null"] }, sourcePath: { type: ["string", "null"] },
+    sourceSet: { type: ["string", "null"] }, sourceProperty: { type: ["string", "null"] },
+    assignmentOrigin: { type: "string", enum: ["occurrence", "type", "unresolved"] },
+    trust: { type: "string", const: "untrusted_model_content" }
+  } };
+const QUESTION_PAGE_SCHEMA = { type: "object", required: ["modelId", "status", "elements"],
+  properties: {
+    modelId: { type: "string" }, status: { type: "string" }, total: { type: "integer" },
+    offset: { type: "integer" }, limit: { type: "integer" }, truncated: { type: "boolean" },
+    elements: { type: "array", items: { type: "object", required: ["identity", "claims"],
+      properties: { identity: QUESTION_IDENTITY_SCHEMA,
+        claims: { type: "array", items: QUESTION_CLAIM_SCHEMA } } } },
+    page: { type: "object", properties: { nextCursor: { type: ["string", "null"] },
+      truncated: { type: "boolean" } } }, queryMilliseconds: { type: "number" }
+  } };
+
 class ToolError extends Error {
   constructor(code, message, details = {}) {
     super(message);
@@ -140,6 +162,9 @@ const tools = [
         projectNamespace: { type: "string" },
         mappingPaths: { type: "array", items: { type: "string" }, default: [] },
         geometryFormats: { type: "array", items: { type: "string", enum: ["OBJ", "GLB", "GLTF"] }, default: ["OBJ"] },
+        assessRoomConnectivity: { type: "boolean", default: false, description: "Assess full-model room transitions during load." },
+        roomConnectivityGeometry: { type: "boolean", default: false,
+          description: "Also run native IfcOpenShell solid checks for unresolved door endpoints; requires assessRoomConnectivity." },
         validationShapePacks: { type: "array", items: { type: "string", enum: Object.keys(SHAPE_PACKS) }, default: [] }
       },
       additionalProperties: false
@@ -184,6 +209,56 @@ const tools = [
       },
       additionalProperties: false
     }
+  },
+  {
+    name: "count_elements_by_storey",
+    description: "Count distinct converted elements on a storey, optionally by RDF type. Use a full storey IRI or IFC GUID.",
+    inputSchema: { type: "object", required: ["modelId", "storey"], properties: {
+      modelId: { type: "string" }, storey: { type: "string" }, elementType: { type: "string" }
+    }, additionalProperties: false },
+    outputSchema: { type: "object", required: ["modelId", "status", "count"], properties: {
+      modelId: { type: "string" }, status: { type: "string" },
+      storey: { ...QUESTION_IDENTITY_SCHEMA, type: ["object", "null"] },
+      elementType: { type: ["string", "null"] }, count: { type: "integer" },
+      matches: { type: "array", items: QUESTION_IDENTITY_SCHEMA }, queryMilliseconds: { type: "number" }
+    } }
+  },
+  {
+    name: "filter_elements_by_property",
+    description: "Find elements on a storey with a recorded property; return all matching claims and their source evidence.",
+    inputSchema: { type: "object", required: ["modelId", "storey", "propertySet", "propertyName"], properties: {
+      modelId: { type: "string" }, storey: { type: "string" }, elementType: { type: "string" },
+      propertySet: { type: "string" }, propertyName: { type: "string" },
+      limit: { type: "integer", minimum: 1, maximum: 1000, default: 100 }, cursor: { type: "string" }
+    }, additionalProperties: false }, outputSchema: QUESTION_PAGE_SCHEMA
+  },
+  {
+    name: "get_quantities",
+    description: "Retrieve recorded quantities, datatypes, units, and source evidence for one element IRI or IFC GUID.",
+    inputSchema: { type: "object", required: ["modelId", "element"], properties: {
+      modelId: { type: "string" }, element: { type: "string" }, quantitySet: { type: "string" },
+      quantityName: { type: "string" }, limit: { type: "integer", minimum: 1, maximum: 1000, default: 100 },
+      cursor: { type: "string" }
+    }, additionalProperties: false }, outputSchema: QUESTION_PAGE_SCHEMA
+  },
+  {
+    name: "route_rooms",
+    description: "Find the fewest declared door or stair transitions between two room IRIs or IFC GUIDs. Requires assessRoomConnectivity at load time.",
+    inputSchema: { type: "object", required: ["modelId", "from", "to"], properties: {
+      modelId: { type: "string" }, from: { type: "string" }, to: { type: "string" }
+    }, additionalProperties: false },
+    outputSchema: { type: "object", required: ["modelId", "status", "spaces", "transitions"],
+      properties: { modelId: { type: "string" }, status: { type: "string" },
+        spaces: { type: "array", items: { type: "string" } },
+        transitions: { type: "array", items: { type: "object", required: ["from", "to", "connector", "kind", "method", "evidence"],
+          properties: { from: { type: "string" }, to: { type: "string" }, connector: { type: "string" },
+            connectorGuid: { type: ["string", "null"] }, kind: { type: "string" },
+            method: { type: "string" }, evidence: { type: "array", items: { type: "string" } },
+            fromStorey: { type: ["string", "null"] }, toStorey: { type: ["string", "null"] },
+            contactToleranceMetres: { type: ["number", "null"] } } } },
+        assessedTransitions: { type: "integer" }, assessedScope: { type: ["string", "null"] },
+        incompleteEvidence: { type: "array", items: { type: "string" } },
+        queryMilliseconds: { type: "number" } } }
   },
   {
     name: "compare_revisions",
@@ -933,7 +1008,8 @@ class IFCtoLBD {
     const result = this.converter.convertSync(
       resolvedIfcFile, options.profile || "properties-simple", options.modelScope || null, validationPacks,
       options.identifierPolicy || "EXISTING", options.projectNamespace || null,
-      (options.mappingPaths || []).map((value) => path.resolve(value)), options.geometryFormats || ["OBJ"]
+      (options.mappingPaths || []).map((value) => path.resolve(value)), options.geometryFormats || ["OBJ"],
+      options.assessRoomConnectivity === true, options.roomConnectivityGeometry === true
     );
     return {
       result,
@@ -1117,6 +1193,8 @@ function conversionProfile(args) {
     projectNamespace: args.projectNamespace || null,
     mappingPaths: (args.mappingPaths || []).map(resolveMappingPath),
     geometryFormats: args.geometryFormats || ["OBJ"],
+    assessRoomConnectivity: asBoolean(args.assessRoomConnectivity, false),
+    roomConnectivityGeometry: asBoolean(args.roomConnectivityGeometry, false),
     validationShapePacks: selectedShapePacks(args.validationShapePacks, true),
   };
 }
@@ -1141,8 +1219,12 @@ function callLoadIfc(args) {
   const checksum = checksumFile(ifcPath);
   const schema = readIfcSchema(ifcPath);
   const profile = conversionProfile(args);
+  if (profile.roomConnectivityGeometry && !profile.assessRoomConnectivity)
+    throw new ToolError("INVALID_ARGUMENT", "roomConnectivityGeometry requires assessRoomConnectivity");
   const actualConverterVersion = getConverterVersion();
   const cacheProfile = { ...profile };
+  if (!cacheProfile.assessRoomConnectivity) delete cacheProfile.assessRoomConnectivity;
+  if (!cacheProfile.roomConnectivityGeometry) delete cacheProfile.roomConnectivityGeometry;
   // Preserve model IDs produced by pre-integration/default requests. Optional
   // integration settings affect the cache only when the caller enables them.
   if (cacheProfile.identifierPolicy === "EXISTING" && cacheProfile.projectNamespace === null
@@ -1202,6 +1284,10 @@ function modelDescriptor(entry, cacheHit) {
     externalLinkTriples: modelSize(entry.externalLinkModel),
     identifierPolicy: entry.profile.identifierPolicy || "EXISTING",
     projectNamespace: entry.profile.projectNamespace || null,
+    roomConnectivityDerivationMilliseconds: entry.profile.assessRoomConnectivity
+      ? entry.converter.converter.roomConnectivityDerivationMillisecondsSync() : null,
+    roomGeometryAnalysisMilliseconds: entry.profile.roomConnectivityGeometry
+      ? entry.converter.converter.roomGeometryAnalysisMillisecondsSync() : null,
     cacheHit,
     loadedAt: entry.loadedAt,
   };
@@ -1273,6 +1359,15 @@ function callCapabilities() {
       recommendedProfile: "evidence",
       absenceStatuses: ["not_found", "incomplete"],
       ambiguityStatus: "ambiguous",
+    },
+    typedQuestions: {
+      tools: ["count_elements_by_storey", "filter_elements_by_property", "get_quantities", "route_rooms"],
+      identifiers: ["full RDF IRI", "IFC GlobalId"],
+      roomConnectivityOptIn: "load_ifc.assessRoomConnectivity",
+      solidFallbackOptIn: "load_ifc.roomConnectivityGeometry",
+      roomConnectivityResource: "ifctolbd://models/{modelId}/connectivity?format=TURTLE",
+      statuses: ["found", "empty", "omitted_by_profile", "route", "no_route",
+        "incomplete_assessment", "not_assessed", "not_found", "ambiguous"],
     },
     pagination: { style: "opaque-cursor", maxOffset: MAX_CURSOR_OFFSET },
     limits: {
@@ -1506,6 +1601,68 @@ function callPropertyEvidence(args) {
   });
 }
 
+function callCountElementsByStorey(args) {
+  const entry = requireLoadedModel(args.modelId);
+  const start = process.hrtime.bigint();
+  const result = JSON.parse(entry.converter.converter.countElementsByStoreyJsonSync(
+    entry.model, String(args.storey || ""), args.elementType || null));
+  return structuredContent({ modelId: entry.modelId, profile: entry.profile.profile, ...result,
+    queryMilliseconds: Number(process.hrtime.bigint() - start) / 1e6 });
+}
+
+function callFilterElementsByProperty(args) {
+  const entry = requireLoadedModel(args.modelId);
+  if (["core", "geometry-envelope", "geometry-full", "bim-gis", "compliance", "revision-ready",
+    "geometry-external"].includes(entry.profile.profile))
+    return structuredContent({ modelId: entry.modelId, status: "omitted_by_profile", elements: [],
+      reason: "The loaded conversion profile does not include property sets." });
+  const scope = cursorScope("filter_elements_by_property", entry.modelId, args.storey,
+    args.elementType || "", args.propertySet, args.propertyName);
+  const offset = decodeCursor(args.cursor, scope);
+  const limit = asInteger(args.limit, 100, 1, 1000);
+  const start = process.hrtime.bigint();
+  const result = JSON.parse(entry.converter.converter.filterElementsByPropertyJsonSync(entry.model,
+    String(args.storey || ""), args.elementType || null, String(args.propertySet || ""),
+    String(args.propertyName || ""), offset, limit));
+  return structuredContent({ modelId: entry.modelId, profile: entry.profile.profile, ...result,
+    queryMilliseconds: Number(process.hrtime.bigint() - start) / 1e6,
+    page: { nextCursor: result.truncated ? encodeCursor(scope, offset + result.elements.length) : null,
+      truncated: result.truncated } });
+}
+
+function callGetQuantities(args) {
+  const entry = requireLoadedModel(args.modelId);
+  if (["core", "geometry-envelope", "geometry-full", "bim-gis", "compliance", "revision-ready",
+    "geometry-external"].includes(entry.profile.profile))
+    return structuredContent({ modelId: entry.modelId, status: "omitted_by_profile", elements: [],
+      reason: "The loaded conversion profile does not include quantities." });
+  const scope = cursorScope("get_quantities", entry.modelId, args.element,
+    args.quantitySet || "", args.quantityName || "");
+  const offset = decodeCursor(args.cursor, scope);
+  const limit = asInteger(args.limit, 100, 1, 1000);
+  const start = process.hrtime.bigint();
+  const result = JSON.parse(entry.converter.converter.getQuantitiesJsonSync(entry.model,
+    String(args.element || ""), args.quantitySet || null, args.quantityName || null, offset, limit));
+  return structuredContent({ modelId: entry.modelId, profile: entry.profile.profile, ...result,
+    queryMilliseconds: Number(process.hrtime.bigint() - start) / 1e6,
+    page: { nextCursor: result.truncated ? encodeCursor(scope,
+      offset + result.elements.reduce((count, element) => count + element.claims.length, 0)) : null,
+      truncated: result.truncated } });
+}
+
+function callRouteRooms(args) {
+  const entry = requireLoadedModel(args.modelId);
+  if (!entry.profile.assessRoomConnectivity)
+    return structuredContent({ modelId: entry.modelId, status: "not_assessed",
+      spaces: [], transitions: [], assessedTransitions: 0, assessedScope: null, incompleteEvidence: [],
+      reason: "Reload this model with assessRoomConnectivity true." });
+  const start = process.hrtime.bigint();
+  const result = JSON.parse(entry.converter.converter.routeRoomsJsonSync(String(args.from || ""),
+    String(args.to || "")));
+  return structuredContent({ modelId: entry.modelId, ...result,
+    queryMilliseconds: Number(process.hrtime.bigint() - start) / 1e6 });
+}
+
 function callDescribeModel(args) {
   const entry = requireLoadedModel(args.modelId);
   const sampleSize = asInteger(args.sampleSize, 20, 0, 100);
@@ -1678,8 +1835,10 @@ function callQueryModel(args) {
   const limit = asInteger(args.limit, 100, 1, 1000);
   const scope = cursorScope("query_model", entry.modelId, args.sparql);
   const offset = decodeCursor(args.cursor, scope);
+  const start = process.hrtime.bigint();
   const data = executeSelect(entry.model, args.sparql, limit, offset);
-  return structuredContent({ modelId: entry.modelId, ...addPage(data, scope, offset) });
+  return structuredContent({ modelId: entry.modelId, ...addPage(data, scope, offset),
+    queryMilliseconds: Number(process.hrtime.bigint() - start) / 1e6 });
 }
 
 function selectedShapePacks(value, allowEmpty = false) {
@@ -1741,12 +1900,17 @@ function callReadModelResource(args) {
   if (uri.protocol !== "ifctolbd:" || uri.hostname !== "models") {
     throw new Error(`Unsupported resource URI: ${args.uri}`);
   }
-  const match = uri.pathname.match(/^\/([^/]+)\/(rdf|manifest|validation|validation\/([^/]+)|comparisons\/([^/]+)|geometry\/([a-f0-9]{64}\.[A-Za-z0-9]+))$/);
+  const match = uri.pathname.match(/^\/([^/]+)\/(rdf|manifest|connectivity|validation|validation\/([^/]+)|comparisons\/([^/]+)|geometry\/([a-f0-9]{64}\.[A-Za-z0-9]+))$/);
   if (!match) throw new Error(`Unsupported resource URI: ${args.uri}`);
   const entry = requireLoadedModel(decodeURIComponent(match[1]));
   const format = normalizeFormat(uri.searchParams.get("format") || DEFAULT_FORMAT);
   let resourceModel = entry.model;
   if (match[2] === "manifest") resourceModel = entry.manifestModel;
+  if (match[2] === "connectivity") {
+    if (!entry.profile.assessRoomConnectivity)
+      throw new ToolError("RESOURCE_NOT_FOUND", "Room connectivity was not assessed at load time");
+    resourceModel = entry.converter.converter.roomConnectivityModelSync();
+  }
   if (match[2] === "validation") resourceModel = entry.validationModel;
   if (match[2].startsWith("validation/")) {
     const retained = entry.validationReports.get(decodeURIComponent(match[3]));
@@ -2273,6 +2437,14 @@ function handleToolCallDirect(name, args) {
       return callLoadIfc(input);
     case "get_property_evidence":
       return callPropertyEvidence(input);
+    case "count_elements_by_storey":
+      return callCountElementsByStorey(input);
+    case "filter_elements_by_property":
+      return callFilterElementsByProperty(input);
+    case "get_quantities":
+      return callGetQuantities(input);
+    case "route_rooms":
+      return callRouteRooms(input);
     case "describe_model":
       return callDescribeModel(input);
     case "get_entity":
@@ -2332,7 +2504,7 @@ let worker = null;
 let nextWorkerRequestId = 1;
 const workerRequests = new Map();
 const SESSION_TOOLS = new Set([
-  "load_ifc", "get_property_evidence", "describe_model", "get_entity", "describe_element", "find_elements", "inspect_element",
+  "load_ifc", "get_property_evidence", "count_elements_by_storey", "filter_elements_by_property", "get_quantities", "route_rooms", "describe_model", "get_entity", "describe_element", "find_elements", "inspect_element",
   "get_linked_records", "list_classes", "list_properties", "query_model", "close_model",
   "validate_model", "explain_validation", "compare_revisions", "inspect_link_coverage", "list_unresolved_mappings",
   "explain_external_link", "report_identifier_policy", "__read_model_resource"
@@ -2448,6 +2620,11 @@ async function handle(message) {
           uriTemplate: "ifctolbd://models/{modelId}/rdf{?format}",
           name: "Loaded model RDF",
           description: "Serialized RDF for a loaded IFC model (default format: TURTLE)",
+          mimeType: "text/turtle",
+        }, {
+          uriTemplate: "ifctolbd://models/{modelId}/connectivity{?format}",
+          name: "Assessed room connectivity",
+          description: "Evidence-backed transitions and incomplete assessment status for an opted-in loaded model",
           mimeType: "text/turtle",
         }, {
           uriTemplate: "ifctolbd://models/{modelId}/manifest{?format}",
