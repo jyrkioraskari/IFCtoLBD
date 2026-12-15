@@ -1,19 +1,49 @@
 "use strict";
 
 const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+const readline = require("readline");
+const { spawn } = require("child_process");
 
-let input = "";
-process.stdin.setEncoding("utf8");
-process.stdin.on("data", (chunk) => {
-  input += chunk;
+const requests = fs.readFileSync(path.join(__dirname, "smoke-input.jsonl"), "utf8")
+  .trim().split(/\r?\n/);
+const server = spawn(process.execPath, [path.join(__dirname, "../src/server.js")], {
+  stdio: ["pipe", "pipe", "inherit"],
+});
+const responses = [];
+let nextRequest = 0;
+let modelId;
+let reportId;
+
+function sendNext() {
+  if (nextRequest === requests.length) {
+    server.stdin.end();
+    return;
+  }
+  const request = requests[nextRequest++]
+    .replaceAll("__MODEL_ID__", modelId || "__MODEL_ID__")
+    .replaceAll("__REPORT_ID__", reportId || "__REPORT_ID__");
+  assert(!request.includes("__MODEL_ID__"), "load_ifc did not return a model ID");
+  assert(!request.includes("__REPORT_ID__"), "validate_model did not return a report ID");
+  server.stdin.write(request + "\n");
+}
+
+readline.createInterface({ input: server.stdout }).on("line", (line) => {
+  const response = JSON.parse(line);
+  responses.push(response);
+  if (response.id === 4) {
+    modelId = response.result?.structuredContent?.modelId;
+  } else if (response.id === 10) {
+    reportId = response.result?.structuredContent?.reportId;
+  }
+  sendNext();
 });
 
-process.stdin.on("end", () => {
-  const responses = input
-    .trim()
-    .split(/\r?\n/)
-    .filter(Boolean)
-    .map((line) => JSON.parse(line));
+server.on("error", (error) => { throw error; });
+server.on("close", (code) => {
+  assert.strictEqual(code, 0, "MCP server exited unsuccessfully");
+  assert.strictEqual(responses.length, requests.length, "MCP server did not answer every request");
 
   const byId = new Map(responses.map((response) => [response.id, response]));
 
@@ -65,3 +95,5 @@ process.stdin.on("end", () => {
   assert.strictEqual(byId.get(16).result.structuredContent.evidence.recommendedProfile, "evidence");
   assert(byId.get(16).result.structuredContent.errors.includes("PROPERTY_NOT_FOUND"));
 });
+
+sendNext();

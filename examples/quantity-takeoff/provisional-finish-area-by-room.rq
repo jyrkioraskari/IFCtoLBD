@@ -1,0 +1,18 @@
+# Sums supplied planar patches. These are provisional, not accepted finish totals.
+PREFIX qto: <https://w3id.org/ifctolbd/qto/1.0#>
+
+SELECT ?room (SUM(?netArea) AS ?provisionalSquareMetres)
+WHERE {
+  {
+    SELECT DISTINCT ?room ?patch ?observation ?netArea
+    WHERE {
+      ?patch a qto:SurfacePatch ; qto:room ?room .
+      ?observation a qto:Observation ; qto:subject ?patch ;
+          qto:name "NetFinishArea" ;
+          qto:profile "physical-v1" ; qto:profileVersion "1.0.0" ;
+          qto:normalizedValue ?netArea .
+    }
+  }
+}
+GROUP BY ?room
+ORDER BY ?room

@@ -1,0 +1,14 @@
+PREFIX qto: <https://w3id.org/ifctolbd/qto/1.0#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+
+SELECT ?subject ?setName ?name ?raw ?normalized ?unit ?source
+WHERE {
+  ?observation a qto:Observation ;
+      qto:subject ?subject ;
+      qto:sourceQuantity ?source ;
+      qto:setName ?setName ;
+      qto:name ?name ;
+      qto:rawValue ?raw .
+  OPTIONAL { ?observation qto:normalizedValue ?normalized ; qudt:unit ?unit . }
+}
+ORDER BY ?subject ?setName ?name ?source

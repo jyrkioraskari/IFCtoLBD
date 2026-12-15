@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/ifctolbd/qto/profiles/1.0/schema",
+  "title": "IFCtoLBD local room-facing area profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion", "id", "version", "illustrative", "quantityDefinition",
+    "unitIri", "applicableIfcClasses", "openingThresholdSquareMetres",
+    "openingComparator", "revealTreatment", "allocation", "sourcePrecedence",
+    "tolerance", "displayDecimals"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "illustrative": { "type": "boolean" },
+    "quantityDefinition": { "const": "room-facing-net-area" },
+    "unitIri": { "const": "http://qudt.org/vocab/unit/M2" },
+    "applicableIfcClasses": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": { "enum": ["IfcWall", "IfcWallStandardCase"] }
+    },
+    "openingThresholdSquareMetres": { "$ref": "#/$defs/nonnegativeDecimal" },
+    "openingComparator": { "enum": ["GREATER_THAN", "GREATER_OR_EQUAL"] },
+    "revealTreatment": { "enum": ["INCLUDE_SUPPLIED", "EXCLUDE"] },
+    "allocation": { "const": "PER_ROOM_FACE" },
+    "sourcePrecedence": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": { "enum": ["VERIFIED_IFC_BOUNDARY", "SUPPLIED_PLANAR_PATCH"] }
+    },
+    "tolerance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["absolute", "relative"],
+      "properties": {
+        "absolute": { "$ref": "#/$defs/nonnegativeDecimal" },
+        "relative": { "$ref": "#/$defs/nonnegativeDecimal" }
+      }
+    },
+    "displayDecimals": { "type": "integer", "minimum": 0, "maximum": 12 }
+  },
+  "$defs": {
+    "nonnegativeDecimal": {
+      "type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"
+    }
+  }
+}

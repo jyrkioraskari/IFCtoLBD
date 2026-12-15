@@ -66,6 +66,75 @@ artifacts into your local Maven repository. You do not need to build each
 module manually. The first build needs access to dependency repositories.
 Use `./mvnw verify` if you want to build and check without installing artifacts.
 
+### Check shipped Maven dependencies
+
+Ordinary `./mvnw install` and `./mvnw verify` do not download vulnerability
+data. To scan the five-module reactor after building it, run:
+
+```sh
+./mvnw -Pdependency-scan verify
+```
+
+**PowerShell:** `.\mvnw.cmd -Pdependency-scan verify`
+
+OWASP Dependency-Check 12.2.2 scans direct and transitive compile/runtime
+dependencies, excludes test and provided dependencies, and fails for a finding
+with CVSS 7.0 or above.
+It also fails if the advisory feed or scanner is unavailable. The HTML and JSON
+reports are written to `target/dependency-check-report.*`; the advisory database
+is stored in `.dependency-check-data/` (ignored by Git). The first database
+download can take more than 20 minutes. To raise the NVD rate limit, [request an
+NVD API key](https://nvd.nist.gov/developers/request-an-api-key), then enter it
+when prompted and run the scan:
+
+```sh
+read -rsp 'NVD API key: ' NVD_API_KEY
+echo
+export NVD_API_KEY
+./mvnw -Pdependency-scan,nvd-api-key verify
+```
+
+**PowerShell:**
+
+```powershell
+$key = Read-Host 'NVD API key' -AsSecureString
+$env:NVD_API_KEY = [System.Net.NetworkCredential]::new('', $key).Password
+Remove-Variable key
+.\mvnw.cmd -Pdependency-scan,nvd-api-key verify
+```
+
+The `nvd-api-key` profile reads `NVD_API_KEY` from the environment. Keep the key
+out of the POM, Maven command line, and build logs. An unauthenticated first
+refresh can hit NVD HTTP 429; this is an incomplete scan, never a clean result.
+
+CI runs the same gate before uploading the converter artifact or checking release
+packages, including tag pushes. The Monday scheduled run refreshes the cached
+advisory database and scans `master` again. The `Dependency vulnerability scan`
+job keeps its report and Maven log as an Actions artifact even when the gate
+fails. Its final
+step labels a CVSS finding as `VULNERABILITY FINDING` and a feed/scanner failure
+as `INCOMPLETE SCAN`. Configure the repository secret `NVD_API_KEY` so trusted
+weekly runs can seed the advisory cache reliably. Fork pull requests receive no
+key and use the weekly cached database
+without refreshing it. A missing cache makes that scan fail as incomplete. The
+separate `Dependency Review`
+pull request check blocks newly introduced high or critical vulnerabilities
+when GitHub's dependency graph and Dependency Review are available. Maintainers
+can require the job status checks **`Dependency Review`** (from the Dependency
+Review workflow) and **`Dependency vulnerability scan`** (from IFCtoLBD CI) in
+branch protection.
+
+Before a manual `mvn deploy` or release upload, run
+`./mvnw -Pdependency-scan verify` on the exact tag or commit being published and
+inspect the report. The repository has no
+automatic publication job; GitHub Actions cannot gate a separate manual upload.
+The shaded MCP converter JAR and desktop distribution contain Maven runtime
+dependencies. Desktop packaging clears its copied runtime JAR directory before
+copying the current dependency tree, so older build outputs cannot enter a
+release image. `IFCtoLBD_MCP/.tools` and `.tools` contain downloaded JDKs and are
+not release artifacts or covered by this Maven scan. The Node services have
+separate package checks; Python packages are outside this Maven scan.
+
 Before tagging a source release, run the same gates used by CI:
 
 ```sh
@@ -73,6 +142,7 @@ node .github/scripts/check-version-consistency.cjs
 node .github/scripts/check-doc-links.cjs
 ./mvnw install
 ./mvnw verify -Pintegration
+./mvnw -Pdependency-scan verify
 ./mvnw -pl IFCtoLBD -am -P release -DskipTests package
 npm --prefix IFCtoLBD_MCP ci
 npm --prefix IFCtoLBD_MCP run check
@@ -91,6 +161,7 @@ node .github/scripts/check-version-consistency.cjs
 node .github/scripts/check-doc-links.cjs
 .\mvnw.cmd install
 .\mvnw.cmd verify -Pintegration
+.\mvnw.cmd -Pdependency-scan verify
 .\mvnw.cmd -pl IFCtoLBD -am -P release -DskipTests package
 npm.cmd --prefix IFCtoLBD_MCP ci
 npm.cmd --prefix IFCtoLBD_MCP run check
@@ -290,6 +361,8 @@ Paths below are relative to the repository root. Browse the
 | `IFCtoLBD_OpenAPI` | Legacy Java/Tomcat Web API application | No; separate Maven project |
 | `IFCtoLBD_MCP` | MCP server and bundled converter distribution | No; receives a JAR from converter packaging |
 | `OneClick` | Separate web, Node CLI, and MCP selected-scope Turtle workflow using Python IfcOpenShell | No; separate npm and Python setup |
+| `LBD_CAD` | Browser editor for Turtle building models and local OBJ assets | No; separate npm project |
+| `LBDtoIFC` | Reconstructs an IFC4 STEP model from LBD topology, properties, and optional OBJ meshes | No; separate Java 21/Maven project |
 | `ifc-to-lbd-scala` | Scala integration example | No; separate Maven project |
 | `maven_demo` | Historical Maven consumer example | No; update its versions and Java settings before reuse |
 

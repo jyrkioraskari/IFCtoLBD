@@ -52,3 +52,5 @@ IFCtoLBD_NodeJS/node_modules/*
 **/__pycache__/
 *.py[cod]
 /IFCProps2ExcelOnline/src/main/frontend/generated/
+
+/.dependency-check-data/

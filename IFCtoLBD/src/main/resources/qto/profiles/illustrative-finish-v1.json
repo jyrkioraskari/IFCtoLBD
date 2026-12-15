@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0",
+  "id": "illustrative-finish-v1",
+  "version": "1.0.0",
+  "illustrative": true,
+  "quantityDefinition": "room-facing-net-area",
+  "unitIri": "http://qudt.org/vocab/unit/M2",
+  "applicableIfcClasses": ["IfcWall", "IfcWallStandardCase"],
+  "openingThresholdSquareMetres": "0.5",
+  "openingComparator": "GREATER_OR_EQUAL",
+  "revealTreatment": "EXCLUDE",
+  "allocation": "PER_ROOM_FACE",
+  "sourcePrecedence": ["VERIFIED_IFC_BOUNDARY", "SUPPLIED_PLANAR_PATCH"],
+  "tolerance": { "absolute": "0.01", "relative": "0.01" },
+  "displayDecimals": 2
+}

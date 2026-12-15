@@ -12,9 +12,18 @@
 - Advanced topics
   - [Property levels 1–3](property-levels.md)
   - [Export formats and ICDD](export-formats.md)
+  - [Spatially filtered exports](spatial-export.md)
+  - [Quantity takeoff prototype](quantity-takeoff.md)
+  - [Quantity takeoff compatibility](quantity-takeoff-compatibility.md)
+  - [Bill of materials export](bill-of-materials.md)
   - [Supply-chain and sustainability](supply-chain-and-sustainability.md)
   - [IFC materials with BMO](materials-bmo.md)
   - [Traceable graph retrieval](traceable-retrieval.md)
+  - [SPOT revision identity example](../examples/getting-started/spot/README.md)
+  - [Local query CLI and Java service](query-tools.md)
+  - [OneClick selected-scope export](../OneClick/README.md)
+  - [LBD CAD browser editor](../LBD_CAD/README.md)
+  - [LBDtoIFC reconstruction](../LBDtoIFC/README.md)
   - [Compatible projects](compatible-projects.md)
   - [Glossary](glossary.md)
 

@@ -13,6 +13,7 @@
 		<!-- Canonical Java baseline for the complete reactor. Standalone module
 		     POMs repeat this release so they enforce the same baseline on their own. -->
 		<maven.compiler.release>21</maven.compiler.release>
+		<dependency-check.version>12.2.2</dependency-check.version>
 	</properties>
 
 	<!-- Maven sorts these modules by their declared dependencies, ensuring that
@@ -24,4 +25,79 @@
 		<module>IFCProps2ExcelOnline</module>
 		<module>IFCtoLBD_Desktop_2026</module>
 	</modules>
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.owasp</groupId>
+				<artifactId>dependency-check-maven</artifactId>
+				<version>${dependency-check.version}</version>
+				<configuration>
+					<dataDirectory>${project.basedir}/.dependency-check-data</dataDirectory>
+					<failBuildOnCVSS>7.0</failBuildOnCVSS>
+					<failOnError>true</failOnError>
+					<skipTestScope>true</skipTestScope>
+					<skipProvidedScope>true</skipProvidedScope>
+					<skipRuntimeScope>false</skipRuntimeScope>
+					<formats>
+						<format>HTML</format>
+						<format>JSON</format>
+					</formats>
+					<!-- Include the exact runtime JARs bundled by the WAR and desktop
+					     builds. Aggregate dependency resolution omits some WAR JARs. -->
+					<scanSet>
+						<fileSet>
+							<directory>${project.basedir}/IFCProps2ExcelOnline/target/IFCProps2ExcelOnline/WEB-INF/lib</directory>
+							<includes><include>*.jar</include></includes>
+						</fileSet>
+						<fileSet>
+							<directory>${project.basedir}/IFCtoLBD_Desktop_2026/target/IFCtoLBD-Desktop_Java_21_lib</directory>
+							<includes><include>*.jar</include></includes>
+						</fileSet>
+						<fileSet>
+							<directory>${project.basedir}/IFCtoLBD_NodeJS/java_libraries</directory>
+							<includes><include>*.jar</include></includes>
+						</fileSet>
+						<fileSet>
+							<directory>${project.basedir}/IFCtoLBD_MCP/lib</directory>
+							<includes><include>*.jar</include></includes>
+						</fileSet>
+					</scanSet>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+	<profiles>
+		<profile>
+			<id>dependency-scan</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.owasp</groupId>
+						<artifactId>dependency-check-maven</artifactId>
+						<executions>
+							<execution>
+								<id>scan-release-dependencies</id>
+								<phase>verify</phase>
+								<goals><goal>aggregate</goal></goals>
+							</execution>
+						</executions>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+		<profile>
+			<id>nvd-api-key</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.owasp</groupId>
+						<artifactId>dependency-check-maven</artifactId>
+						<configuration>
+							<nvdApiKeyEnvironmentVariable>NVD_API_KEY</nvdApiKeyEnvironmentVariable>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+	</profiles>
 </project>

@@ -1,0 +1,12 @@
+PREFIX qto: <https://w3id.org/ifctolbd/qto/1.0#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+
+SELECT ?wall ?revision ?candidate ?method ?value ?unit
+WHERE {
+  ?finding a qto:Finding ;
+      qto:diagnosticCode "CONFLICTING_NET_VOLUME" ;
+      qto:subject ?wall ; qto:revision ?revision ; qto:evidence ?candidate .
+  ?candidate a qto:Observation ; qto:method ?method ;
+      qto:normalizedValue ?value ; qudt:unit ?unit .
+}
+ORDER BY ?wall ?candidate

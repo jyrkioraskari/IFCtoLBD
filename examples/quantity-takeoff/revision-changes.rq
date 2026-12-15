@@ -1,0 +1,13 @@
+PREFIX qto: <https://w3id.org/ifctolbd/qto/1.0#>
+
+SELECT ?subject ?code ?oldValue ?newValue ?delta ?reason
+WHERE {
+  ?change a qto:RevisionChange ;
+      qto:subject ?subject ;
+      qto:changeCode ?code ;
+      qto:changeReason ?reason .
+  OPTIONAL { ?change qto:previousValue ?oldValue . }
+  OPTIONAL { ?change qto:currentValue ?newValue . }
+  OPTIONAL { ?change qto:delta ?delta . }
+}
+ORDER BY ?subject ?code

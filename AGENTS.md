@@ -171,6 +171,16 @@ Keep commands synchronized with POMs and package scripts. For version changes, s
 
 Apply these instructions across languages and frameworks. Scale the effort to the consequences of failure. Follow project-specific conventions and explicit requirements. Raise conflicts that affect correctness, compatibility, accessibility, or user data.
 
+## Security checks when editing code
+
+- Review the changed code and its callers for security regressions. Identify any changes to trust boundaries, privileges, or the handling of untrusted data. Pay particular attention to authentication, authorization, credentials, file and archive parsing, local APIs, workflow imports, process execution, outbound requests, and build or release workflows where the change touches them.
+- Preserve existing protections. Validate input at the boundary that performs the operation, enforce authorization there, and use the minimum permissions required. Keep secrets out of source, logs, tests, URLs, workflow exports, and build artifacts. Use synthetic data and fake credentials for checks.
+- Review dependencies, runtimes, build tools, and CI actions affected by the change for known vulnerabilities and security updates. Check the versions actually resolved and shipped, including relevant transitive and vendored components. Use the repository’s existing scanners and consult upstream advisories and support schedules when a dependency is added, upgraded, or flagged, or when the change relies on a component at a security boundary.
+- Prefer the smallest supported upgrade that fixes an in-scope vulnerability. Review manifest and lockfile diffs, verify the expected package source, and check upstream provenance and digests for new or changed vendored binaries. Keep unrelated upgrades out of the patch. Report unrelated findings separately with the affected version, advisory, and suggested fix. Follow the repository’s rules for exceptions and required checks.
+- Run the applicable security checks and tests before handing off. Run dependency checks for changes to dependencies, runtimes, CI tooling, or packaging. For changes to a security boundary, verify both an authorized operation and the expected rejection using benign inputs. Add a focused regression test when existing coverage would miss the failure.
+- In the handoff, state which checks ran, summarize relevant findings or fixes, and identify any unchecked inputs, components, platforms, or scanner failures that matter to the change. A check that could not run remains unverified. Keep findings actionable by naming the affected component, advisory where available, and next step.
+
+
 ## Apply these instructions selectively
 
 For every change, trace the affected workflow, preserve its contracts, and verify the requested outcome. Use the sections below when the change touches that subject. When adopting this guide in a repository, keep the always-loaded instructions short. Include local requirements an agent could easily miss, such as a compatibility promise, a domain invariant, or a non-obvious test command. Keep detailed design guidance available for the tasks that need it.

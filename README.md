@@ -3,6 +3,11 @@
 [Export a bill of materials](docs/bill-of-materials.md) from IFC occurrences,
 with optional offline catalogue proposals for a draft manufacturing BOM.
 
+Source development includes an [opt-in quantity takeoff prototype](docs/quantity-takeoff.md)
+for traceable declared quantities, readiness findings, provisional surface
+patches and itemized storey subtotals. Accepted physical concrete and room
+finish totals are not yet available; ordinary conversion remains unchanged.
+
 Development version 2.56.0 · Stable release used by the beginner guide: [2.49.0](https://github.com/jyrkioraskari/IFCtoLBD/releases/tag/2.49.0) · Free for all of us, forever.
 
 IFCtoLBD turns an IFC building model into **Linked Building Data (LBD)**: small
@@ -42,6 +47,10 @@ For Windows commands throughout the examples, use the
 - **Summarize building products as JSON:** use ProductExtractor to collect each
   element's IFC attributes, property sets, and available material layers from
   an exported Turtle or TriG file.
+- **Edit an RDF building model:** use the source-built LBD CAD browser editor to
+  create or edit shapes and save the result as Turtle.
+- **Reconstruct an IFC4 model from LBD:** use the standalone LBDtoIFC converter
+  when the available topology, properties, and optional OBJ meshes are sufficient.
 - **Prepare building data for linking:** the generated LBD identifiers let you
   create links to asset records, products, sensors, and other datasets in your
   own applications. Development source also has an [optional, offline external-link workflow](docs/optional-integration.md);
@@ -66,6 +75,8 @@ release 2.49.0; source-only 2.56.0 features are identified separately.
 | OneClick | You want one selected Turtle export from the web app, a separate Node CLI, or an MCP tool | `OneClick/cli.mjs` and MCP `export_oneclick_lbd`; source checkout with Python, IfcOpenShell, and Shapely |
 | ProductExtractor | You want element-oriented JSON or a local summary interface for LBD output | `ProductExtractor`; a standalone Python 3.10+ tool installed from source |
 | LBD Babylon viewer | You want to explore IFCtoLBD Turtle geometry in a web browser | `LBDBabylon`; a local Vite/Babylon.js application built from source |
+| LBD CAD | You want to edit a Turtle building model in a browser | `LBD_CAD`; a separate source-built Vite application |
+| LBDtoIFC | You want to reconstruct an IFC4 STEP model from LBD | `LBDtoIFC`; a standalone Java 21/Maven project |
 
 The desktop and CLI names above are the exact names from release 2.49.0;
 source-built entries describe the development tree. New releases follow the
@@ -218,6 +229,9 @@ formats, the JSON schema, library use, and the local HTTP API.
 | Understand LBD and use the generated triples | [Conceptual overview](docs/overview.md), then [your first queries](docs/using-triples.md) |
 | Browse the generated LBD as an interactive graph | [LBD Browser](https://github.com/jyrkioraskari/LBD-browser) |
 | Turn elements, properties, and materials into JSON | [ProductExtractor guide](ProductExtractor/README.md) |
+| Select a floorplan, spaces, or product category for a lightweight Turtle export | [OneClick guide](OneClick/README.md) (development source) |
+| Edit an RDF building model in a browser | [LBD CAD guide](LBD_CAD/README.md) (development source) |
+| Reconstruct an IFC4 model from LBD topology and optional OBJ geometry | [LBDtoIFC guide](LBDtoIFC/README.md) (development source) |
 | Read the output or automate conversion in Python | [Python guide](docs/python_examples.md) |
 | Embed the converter and query its output in Java | [Java guide](docs/java_examples.md) |
 | Convert uploaded IFC models through an HTTP/OpenAPI service | [`IFCtoLBD_OpenAPI_Node_js` guide](IFCtoLBD_OpenAPI_Node_js/README.md) |
@@ -239,8 +253,15 @@ or the [documentation index](docs/README.md). Earlier announcements are in [proj
 
 ## The Linked Building Design app
 
-<img src="LBD_CAD/S1.png" alt="LBD Babylon viewer showing the interior of a building in walk mode" width="800">
-[documentation ](LBD_CAD/README.md)
+LBD CAD is a source-built browser editor for RDF Turtle building models. Create
+walls, slabs, spaces, and boxes, edit their dimensions and materials, or open an
+existing Turtle model. Save Turtle to retain the editable geometry and triples.
+It does not export IFC; use the separate [LBDtoIFC converter](LBDtoIFC/README.md)
+for the IFC4 reconstruction supported by that project.
+
+<img src="LBD_CAD/S1.png" alt="LBD CAD browser editor with a building model and editing controls" width="800">
+
+[Open the LBD CAD setup and editing guide](LBD_CAD/README.md).
 
 ## Contributors and citation authors
 

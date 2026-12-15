@@ -522,6 +522,104 @@ public class IFCtoLBDConverter extends IFCtoLBDConverterCore implements AutoClos
 		return result;
 	}
 
+	/**
+	 * Converts normally and returns a detached, opt-in sidecar of source IFC quantities.
+	 * The caller owns the returned model. The normal RDF graphs are unchanged.
+	 */
+	public Model extractDeclaredQuantities(ConversionRequest request, String modelIri, String revisionIri) {
+		try (ConversionResult ignored = convert(request)) {
+			var staging = getStagingDataset();
+			staging.begin(org.apache.jena.query.ReadWrite.READ);
+			try {
+				return QtoDeclaredQuantities.extract(staging.getDefaultModel(), this.ifcOWL,
+						this.lbdResourceByIfcResource, modelIri, revisionIri);
+			} finally {
+				staging.end();
+			}
+		}
+	}
+
+	/**
+	 * Returns the normal conversion and a separate quantity sidecar. Geometry is
+	 * loaded only when requested. A QTO failure is reported in the sidecar while
+	 * the successful legacy conversion remains available to the caller.
+	 */
+	public QtoConversionResult convertForQuantityTakeoff(ConversionRequest request,
+			String modelIri, String revisionIri, boolean measureGeometry) {
+		Objects.requireNonNull(request, "request");
+		if (request.getTargetFile().isPresent())
+			throw new IllegalArgumentException("QTO conversion requires a request without a legacy output file");
+		requireQtoIri(modelIri, "modelIri");
+		requireQtoIri(revisionIri, "revisionIri");
+		ConversionResult legacy = convert(request);
+		Model quantities = org.apache.jena.rdf.model.ModelFactory.createDefaultModel();
+		String status = "complete";
+		try {
+			var staging = getStagingDataset();
+			staging.begin(org.apache.jena.query.ReadWrite.READ);
+			try {
+				Model declared = QtoDeclaredQuantities.extract(staging.getDefaultModel(), this.ifcOWL,
+						this.lbdResourceByIfcResource, modelIri, revisionIri);
+				try { quantities.add(declared); }
+				finally { declared.close(); }
+			} finally { staging.end(); }
+			if (measureGeometry) {
+				CompletableFuture<GeometryResult> loading = CompletableFuture.supplyAsync(
+						() -> conversionSession.getGeometryProvider()
+								.load(java.nio.file.Path.of(request.getIfcFilename())), geometryExecutor);
+				GeometryResult loaded;
+				try {
+					loaded = loading.get(240, TimeUnit.SECONDS);
+				} catch (TimeoutException timeout) {
+					loading.thenAccept(result -> { if (result != null) result.close(); });
+					qtoFailure(quantities, modelIri, "QTO_GEOMETRY_TIMEOUT");
+					return new QtoConversionResult(legacy, quantities, "failed");
+				} catch (InterruptedException interrupted) {
+					loading.thenAccept(result -> { if (result != null) result.close(); });
+					Thread.currentThread().interrupt();
+					qtoFailure(quantities, modelIri, "QTO_INTERRUPTED");
+					return new QtoConversionResult(legacy, quantities, "failed");
+				} catch (ExecutionException failed) {
+					qtoFailure(quantities, modelIri, "QTO_GEOMETRY_LOAD_FAILED");
+					return new QtoConversionResult(legacy, quantities, "failed");
+				}
+				try (GeometryResult geometry = loaded) {
+					staging.begin(org.apache.jena.query.ReadWrite.READ);
+					try {
+						Model derived = QtoGeometryQuantities.extract(this.lbdResourceByIfcResource,
+								this.ifcOWL, geometry::getTessellatedMesh, geometry.metadata(), modelIri, revisionIri);
+						try { quantities.add(derived); }
+						finally { derived.close(); }
+					} finally { staging.end(); }
+				}
+			}
+			if (quantities.contains(null, quantities.createProperty(QtoDeclaredQuantities.NS + "diagnosticCode")))
+				status = "incomplete";
+		} catch (RuntimeException failure) {
+			status = "failed";
+			qtoFailure(quantities, modelIri, "QTO_OPERATION_FAILED");
+		}
+		return new QtoConversionResult(legacy, quantities, status);
+	}
+
+	private static void qtoFailure(Model quantities, String modelIri, String code) {
+		quantities.createResource(modelIri + "/qto/report")
+				.addProperty(org.apache.jena.vocabulary.RDF.type,
+						quantities.createResource(QtoDeclaredQuantities.NS + "Finding"))
+				.addLiteral(quantities.createProperty(QtoDeclaredQuantities.NS + "diagnosticCode"), code);
+	}
+
+	private static void requireQtoIri(String value, String name) {
+		try {
+			java.net.URI iri = java.net.URI.create(Objects.requireNonNull(value, name));
+			if (("http".equalsIgnoreCase(iri.getScheme()) || "https".equalsIgnoreCase(iri.getScheme()))
+					&& iri.getHost() != null) return;
+		} catch (IllegalArgumentException invalid) {
+			// Use one actionable message for malformed and unsupported IRIs.
+		}
+		throw new IllegalArgumentException(name + " must be an absolute HTTP(S) IRI with a host");
+	}
+
 	/** Converts an IFC file and returns a detached engineering bill of materials. */
 	public EngineeringBom exportBillOfMaterials(ConversionRequest request, BomProfile profile) {
 		try (ConversionResult result = convert(request)) {

@@ -1,10 +1,4 @@
-Since GitHub dows not allow to publish an open Maven repository, please, just send 
-a message and ask for a token and add it to the pom.xml file.
-
-
-oraskari at ip . rwth-aachen . de
-
-Install:
-maven install
-
-and under Eclipse: Maven Update Project
+This example uses the current IFCtoLBD reactor artifacts. From the repository
+root, run `./mvnw -DskipTests install`, then run `./mvnw -f maven_demo/pom.xml test`.
+No token belongs in pom.xml. Configure Maven credentials in your private
+settings.xml only if you deliberately use an authenticated package repository.

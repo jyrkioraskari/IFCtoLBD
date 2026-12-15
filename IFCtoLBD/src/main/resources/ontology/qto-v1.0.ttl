@@ -1,0 +1,102 @@
+@prefix qto: <https://w3id.org/ifctolbd/qto/1.0#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+qto: a owl:Ontology ;
+    rdfs:label "IFCtoLBD declared quantity sidecar vocabulary 1.0" .
+
+qto:Observation a owl:Class ;
+    rdfs:label "Source quantity observation" .
+qto:Finding a owl:Class ;
+    rdfs:label "Quantity assessment finding" .
+qto:LayerOccurrence a owl:Class ;
+    rdfs:label "Material layer in one element occurrence" .
+qto:SurfacePatch a owl:Class ;
+    rdfs:label "One supplied room-facing planar surface patch" .
+qto:RevisionChange a owl:Class ;
+    rdfs:label "Difference or unresolved comparison between two QTO revisions" .
+qto:DeclaredSubtotal a owl:Class ;
+    rdfs:label "Source-declared subtotal with itemized contributions and exclusions" .
+qto:AggregateContribution a owl:Class ;
+    rdfs:label "One selected source observation in a declared subtotal" .
+qto:AggregateExclusion a owl:Class ;
+    rdfs:label "One excluded element in a declared subtotal" .
+
+qto:model a owl:ObjectProperty .
+qto:revision a owl:ObjectProperty .
+qto:subject a owl:ObjectProperty .
+qto:sourceSet a owl:ObjectProperty .
+qto:sourceQuantity a owl:ObjectProperty .
+qto:sourceUnit a owl:ObjectProperty .
+qto:parentQuantity a owl:ObjectProperty .
+qto:evidence a owl:ObjectProperty .
+qto:parent a owl:ObjectProperty .
+qto:layer a owl:ObjectProperty .
+qto:layerMembership a owl:ObjectProperty .
+qto:material a owl:ObjectProperty .
+qto:areaEvidence a owl:ObjectProperty .
+qto:sourceBoundary a owl:ObjectProperty .
+qto:openingEvidence a owl:ObjectProperty .
+qto:contactEvidence a owl:ObjectProperty .
+qto:revealEvidence a owl:ObjectProperty .
+qto:room a owl:ObjectProperty .
+qto:wall a owl:ObjectProperty .
+qto:deductedOpeningEvidence a owl:ObjectProperty .
+qto:excludedOpeningEvidence a owl:ObjectProperty .
+qto:previousRevision a owl:ObjectProperty .
+qto:currentRevision a owl:ObjectProperty .
+qto:previousObservation a owl:ObjectProperty .
+qto:currentObservation a owl:ObjectProperty .
+qto:storey a owl:ObjectProperty .
+qto:observation a owl:ObjectProperty .
+qto:contribution a owl:ObjectProperty .
+qto:exclusion a owl:ObjectProperty .
+
+qto:sourcePath a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:origin a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:method a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:name a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:setName a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:description a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:methodOfMeasurement a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:formula a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:globalId a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:subjectIfcClass a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:ifcClass a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:quantityKind a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:rawValue a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+qto:normalizedValue a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+qto:unitSource a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:diagnosticCode a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:scope a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:openingTreatment a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:algorithmVersion a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:triangleCount a owl:DatatypeProperty ; rdfs:range xsd:integer .
+qto:profile a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:severity a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:effectOnTotal a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:suggestedCorrection a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:layerOrder a owl:DatatypeProperty ; rdfs:range xsd:integer .
+qto:inputAreaSquareMetres a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+qto:inputThicknessMetres a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+qto:assumption a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:side a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:geometryWkt a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:grossArea a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+qto:openingDeduction a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+qto:contactExclusion a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+qto:revealContribution a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+qto:profileVersion a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:illustrative a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+qto:openingThreshold a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+qto:openingComparator a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:revealTreatment a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:changeCode a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:changeReason a owl:DatatypeProperty ; rdfs:range xsd:string .
+qto:previousValue a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+qto:currentValue a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+qto:delta a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+qto:declaredSubtotal a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+qto:scopedElementCount a owl:DatatypeProperty ; rdfs:range xsd:integer .
+qto:assignedElementCount a owl:DatatypeProperty ; rdfs:range xsd:integer .

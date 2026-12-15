@@ -1,0 +1,30 @@
+# Declared-only candidate sum for the two-wall IFC4 fixture.
+# For arbitrary models use QtoStoreyMaterialVolume to inspect exclusions first.
+PREFIX bot: <https://w3id.org/bot#>
+PREFIX map: <https://w3id.org/ifctolbd/mapping#>
+PREFIX qto: <https://w3id.org/ifctolbd/qto/1.0#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX unit: <http://qudt.org/vocab/unit/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?storey (SUM(?volume) AS ?declaredCubicMetres)
+WHERE {
+  {
+    SELECT DISTINCT ?storey ?element ?observation ?volume
+    WHERE {
+      ?storey a bot:Storey .
+      ?storey (bot:containsElement|bot:hasSpace/bot:containsElement) ?element .
+      ?element map:materialAssignment/map:assignedMaterial ?material .
+      ?material rdfs:label "Concrete" .
+      ?observation a qto:Observation ;
+          qto:subject ?element ;
+          qto:revision <https://example.test/models/qto-storey/revisions/1> ;
+          qto:method "declared" ;
+          qto:name "NetVolume" ;
+          qto:normalizedValue ?volume ;
+          qudt:unit unit:M3 .
+      FILTER NOT EXISTS { ?observation qto:diagnosticCode ?diagnostic }
+    }
+  }
+}
+GROUP BY ?storey

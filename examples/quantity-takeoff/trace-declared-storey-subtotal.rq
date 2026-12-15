@@ -1,0 +1,11 @@
+PREFIX qto: <https://w3id.org/ifctolbd/qto/1.0#>
+
+SELECT ?storey ?material ?revision ?total ?element ?observation ?value
+WHERE {
+  ?aggregate a qto:DeclaredSubtotal ;
+      qto:storey ?storey ; qto:material ?material ; qto:revision ?revision ;
+      qto:declaredSubtotal ?total ; qto:contribution ?item .
+  ?item qto:subject ?element ; qto:observation ?observation ;
+      qto:normalizedValue ?value .
+}
+ORDER BY ?storey ?element

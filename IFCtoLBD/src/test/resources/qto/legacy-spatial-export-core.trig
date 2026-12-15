@@ -1,0 +1,291 @@
+PREFIX beo:      <https://pi.pauwel.be/voc/buildingelement#>
+PREFIX bot:      <https://w3id.org/bot#>
+PREFIX fog:      <https://w3id.org/fog#>
+PREFIX furn:     <http://pi.pauwel.be/voc/furniture#>
+PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
+PREFIX ifc:      <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/RC1/OWL#>
+PREFIX ifctolbd: <https://w3id.org/ifctolbd/mapping#>
+PREFIX inst:     <https://example.com/qto-baseline/>
+PREFIX lbd:      <https://linkedbuildingdata.org/LBD#>
+PREFIX mep:      <http://pi.pauwel.be/voc/distributionelement#>
+PREFIX omg:      <https://w3id.org/omg#>
+PREFIX owl:      <http://www.w3.org/2002/07/owl#>
+PREFIX props:    <http://lbd.arch.rwth-aachen.de/props#>
+PREFIX qudt:     <http://qudt.org/schema/qudt/>
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX unit:     <http://qudt.org/vocab/unit/>
+PREFIX unitmeta: <https://w3id.org/ifctolbd/unit#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+
+lbd:hasBoundingBox  rdf:type  owl:ObjectProperty .
+
+inst:space_a8bff69b-d45d-41bd-b72c-59f50fea5994
+        rdf:type    bot:Space;
+        rdfs:label  "No body";
+        props:globalIdIfcRoot_attribute_simple
+                "2el$QRr5r1lRSiMVKFwbcK" .
+
+inst:furniture_6a860f9c-9015-4483-9ab3-485099f237f8
+        rdf:type  bot:Element .
+
+inst:furniture_55fea4ed-50b5-4a7a-994e-c5e4606679fe
+        rdf:type  bot:Element .
+
+lbd:y-max  rdf:type  owl:DatatypeProperty .
+
+inst:furniture_75daf68b-b6fc-45be-929b-7e9f1a787a29
+        rdf:type  bot:Element .
+
+inst:furniture_d45f84a4-e178-4625-afe1-f797ad54b4f5
+        rdf:type  bot:Element .
+
+inst:space_05bdc722-1ee9-4d2d-9851-7002997da2ef
+        rdf:type             bot:Space;
+        rdfs:label           "Room";
+        props:globalIdIfcRoot_attribute_simple
+                "05lSSY7kbDBPXHS0APVQBl";
+        bot:containsElement  inst:furniture_55fea4ed-50b5-4a7a-994e-c5e4606679fe .
+
+inst:furniture_91dbffd1-a726-4643-8b24-fa7af4bc9e80
+        rdf:type  bot:Element .
+
+lbd:x-min  rdf:type  owl:DatatypeProperty .
+
+inst:furniture_7266178c-0829-4d70-9650-cc6692c8d178
+        rdf:type  bot:Element .
+
+lbd:hasWireframe  rdf:type  owl:DatatypeProperty .
+
+inst:furniture_4586fd34-0404-4001-a7fc-dfbf7af2dc8e
+        rdf:type  bot:Element .
+
+lbd:z-max  rdf:type  owl:DatatypeProperty .
+
+lbd:y-min  rdf:type  owl:DatatypeProperty .
+
+inst:storey_0ac65757-1196-4937-a9fd-f048d7d2f156
+        rdf:type             bot:Storey;
+        rdfs:label           "Level 1";
+        props:globalIdIfcRoot_attribute_simple
+                "0AnbTN4PP9Dwdzy4ZNql5M";
+        bot:containsElement  inst:furniture_d45f84a4-e178-4625-afe1-f797ad54b4f5 , inst:furniture_4586fd34-0404-4001-a7fc-dfbf7af2dc8e , inst:furniture_75daf68b-b6fc-45be-929b-7e9f1a787a29 , inst:furniture_8fbcee26-111f-48f2-b1b7-9f2a9ade9925 , inst:furniture_55fea4ed-50b5-4a7a-994e-c5e4606679fe , inst:wall_c198611e-113c-4a80-a0d3-a84b8a9cd729 , inst:furniture_6a860f9c-9015-4483-9ab3-485099f237f8 , inst:ductsegment_4309e473-c658-4879-9ccc-589b10cfa58e , inst:furniture_7266178c-0829-4d70-9650-cc6692c8d178 , inst:furniture_6a276690-284d-4541-9370-185fb9adc91a , inst:furniture_86352dec-5b92-4dd5-bb6d-653e68df47e7 , inst:furniture_91dbffd1-a726-4643-8b24-fa7af4bc9e80;
+        bot:hasSpace         inst:space_a8bff69b-d45d-41bd-b72c-59f50fea5994 , inst:space_24fa89a6-80e7-4b43-8910-1ae1c395b771 , inst:space_9d363a45-bd7b-4705-9d36-d15a18d88684 , inst:space_05bdc722-1ee9-4d2d-9851-7002997da2ef .
+
+inst:furniture_86352dec-5b92-4dd5-bb6d-653e68df47e7
+        rdf:type  bot:Element .
+
+inst:wall_c198611e-113c-4a80-a0d3-a84b8a9cd729
+        rdf:type  bot:Element .
+
+inst:space_24fa89a6-80e7-4b43-8910-1ae1c395b771
+        rdf:type    bot:Space;
+        rdfs:label  "Room";
+        props:globalIdIfcRoot_attribute_simple
+                "0a_eccWETBGuaG6k73bRTn" .
+
+inst:furniture_8fbcee26-111f-48f2-b1b7-9f2a9ade9925
+        rdf:type  bot:Element .
+
+inst:furniture_6a276690-284d-4541-9370-185fb9adc91a
+        rdf:type  bot:Element .
+
+lbd:x-max  rdf:type  owl:DatatypeProperty .
+
+inst:building_64aac55e-9960-4b6c-bbb3-c045917700c2
+        rdf:type       bot:Building;
+        rdfs:label     "Building";
+        props:globalIdIfcRoot_attribute_simple
+                "1agiLUcM1BRBkpm4MHTm32";
+        bot:hasStorey  inst:storey_0ac65757-1196-4937-a9fd-f048d7d2f156 .
+
+lbd:z-min  rdf:type  owl:DatatypeProperty .
+
+inst:ductsegment_4309e473-c658-4879-9ccc-589b10cfa58e
+        rdf:type  bot:Element .
+
+inst:site_d5af1afa-9c83-4e56-a832-4a5e7a6c8bc0
+        rdf:type         bot:Site;
+        rdfs:label       "Site";
+        props:globalIdIfcRoot_attribute_simple
+                "3Lhnhwd8DELgWoIbvwR8l0";
+        bot:hasBuilding  inst:building_64aac55e-9960-4b6c-bbb3-c045917700c2 .
+
+inst:space_9d363a45-bd7b-4705-9d36-d15a18d88684
+        rdf:type    bot:Space;
+        rdfs:label  "Far room";
+        props:globalIdIfcRoot_attribute_simple
+                "2TDZf5lNj71PqsqLeOs8Q4" .
+
+<urn:ifctolbd:conversion:76c314dbb7fa618f3fe1270fd036efda064fc87f3e7dde194aa3b1cea31427fe:graph:external-link-report> {
+}
+
+<urn:ifctolbd:conversion:76c314dbb7fa618f3fe1270fd036efda064fc87f3e7dde194aa3b1cea31427fe:graph:identity-report> {
+}
+
+<urn:ifctolbd:conversion:76c314dbb7fa618f3fe1270fd036efda064fc87f3e7dde194aa3b1cea31427fe:graph:property> {
+}
+
+<urn:ifctolbd:conversion:76c314dbb7fa618f3fe1270fd036efda064fc87f3e7dde194aa3b1cea31427fe:graph:product> {
+    inst:furniture_55fea4ed-50b5-4a7a-994e-c5e4606679fe
+            rdf:type    furn:Furniture;
+            rdfs:label  "Declared B, in A";
+            props:globalIdIfcRoot_attribute_simple
+                    "1L$gJjKBLAUfbEnUHWPdd_" .
+    
+    props:globalIdIfcRoot_attribute_simple
+            rdf:type                owl:DatatypeProperty;
+            rdfs:comment            "IFC standard attribute globalIdIfcRoot";
+            unitmeta:sourceIFCType  ifc:IfcGloballyUniqueId .
+    
+    inst:furniture_75daf68b-b6fc-45be-929b-7e9f1a787a29
+            rdf:type    furn:Furniture;
+            rdfs:label  "Point contact A";
+            props:globalIdIfcRoot_attribute_simple
+                    "1rslQBjln5lfARVfyQU7ef" .
+    
+    inst:furniture_4586fd34-0404-4001-a7fc-dfbf7af2dc8e
+            rdf:type    furn:Furniture;
+            rdfs:label  "Inside A";
+            props:globalIdIfcRoot_attribute_simple
+                    "15Xlqq10H00QVytxzwyjoE" .
+    
+    inst:furniture_7266178c-0829-4d70-9650-cc6692c8d178
+            rdf:type    furn:Furniture;
+            rdfs:label  "Face contact A";
+            props:globalIdIfcRoot_attribute_simple
+                    "1oPXUC22bDS9PGp6QIoD5u" .
+    
+    inst:furniture_86352dec-5b92-4dd5-bb6d-653e68df47e7
+            rdf:type    furn:Furniture;
+            rdfs:label  "Far gap A";
+            props:globalIdIfcRoot_attribute_simple
+                    "26DItiMv9DrRjjPJvetqVd" .
+    
+    inst:furniture_6a276690-284d-4541-9370-185fb9adc91a
+            rdf:type    furn:Furniture;
+            rdfs:label  "Outside";
+            props:globalIdIfcRoot_attribute_simple
+                    "1g9sQGA4r5GPDm65_vhSaQ" .
+    
+    inst:furniture_8fbcee26-111f-48f2-b1b7-9f2a9ade9925
+            rdf:type    furn:Furniture;
+            rdfs:label  "Storey only, in B";
+            props:globalIdIfcRoot_attribute_simple
+                    "2FlEuc4Hz8yh6tdogQtfab" .
+    
+    inst:ductsegment_4309e473-c658-4879-9ccc-589b10cfa58e
+            rdf:type    <https://pi.pauwel.be/voc/distributionelement#DuctSegment>;
+            rdfs:label  "Duct across rooms";
+            props:globalIdIfcRoot_attribute_simple
+                    "132UHpnbX8UPpCM9iGpwME" .
+    
+    inst:furniture_d45f84a4-e178-4625-afe1-f797ad54b4f5
+            rdf:type    furn:Furniture;
+            rdfs:label  "Near gap A";
+            props:globalIdIfcRoot_attribute_simple
+                    "3KNuIauNX69Q$XzvUjLBJr" .
+    
+    inst:furniture_6a860f9c-9015-4483-9ab3-485099f237f8
+            rdf:type    furn:Furniture;
+            rdfs:label  "Small overlap A";
+            props:globalIdIfcRoot_attribute_simple
+                    "1gXW_Sa1L4WvgpI52PyZVu" .
+    
+    inst:wall_c198611e-113c-4a80-a0d3-a84b8a9cd729
+            rdf:type    beo:Wall;
+            rdfs:label  "Boundary wall";
+            props:globalIdIfcRoot_attribute_simple
+                    "31c64U4JnAWA3Jg4kAdDSf" .
+    
+    inst:furniture_91dbffd1-a726-4643-8b24-fa7af4bc9e80
+            rdf:type    furn:Furniture;
+            rdfs:label  "Edge contact A";
+            props:globalIdIfcRoot_attribute_simple
+                    "2Hs$$HfoP6Guia_dhql9w0" .
+}
+
+<urn:ifctolbd:conversion:76c314dbb7fa618f3fe1270fd036efda064fc87f3e7dde194aa3b1cea31427fe:graph:validation> {
+    [ rdf:type  <https://w3id.org/ifctolbd/audit#Report> ] .
+}
+
+<urn:ifctolbd:conversion:76c314dbb7fa618f3fe1270fd036efda064fc87f3e7dde194aa3b1cea31427fe:graph:external-links> {
+}
+
+<urn:ifctolbd:conversion:76c314dbb7fa618f3fe1270fd036efda064fc87f3e7dde194aa3b1cea31427fe:graph:manifest> {
+    <urn:ifctolbd:conversion:76c314dbb7fa618f3fe1270fd036efda064fc87f3e7dde194aa3b1cea31427fe>
+            rdf:type  <https://w3id.org/ifctolbd/manifest#Conversion>;
+            <http://www.w3.org/ns/prov#generatedAtTime>
+                    "2026-12-15T10:08:44.363390254Z"^^xsd:dateTime;
+            <http://www.w3.org/ns/prov#wasDerivedFrom>
+                    <urn:sha256:fef756b4cfc6ee89d12da48ddbcd797f11edda7feb5c7e0216ab2dfe39954283>;
+            <https://w3id.org/ifctolbd/manifest#baseUri>
+                    "https://example.com/qto-baseline/";
+            <https://w3id.org/ifctolbd/manifest#cacheKey>
+                    "76c314dbb7fa618f3fe1270fd036efda064fc87f3e7dde194aa3b1cea31427fe";
+            <https://w3id.org/ifctolbd/manifest#classificationResolver>
+                    "none";
+            <https://w3id.org/ifctolbd/manifest#classificationResolverConfiguration>
+                    "none@1";
+            <https://w3id.org/ifctolbd/manifest#classificationResolverVersion>
+                    "1";
+            <https://w3id.org/ifctolbd/manifest#converterVersion>
+                    "2.56.0";
+            <https://w3id.org/ifctolbd/manifest#geometryArtifactStore>
+                    "none";
+            <https://w3id.org/ifctolbd/manifest#geometryArtifactStoreConfiguration>
+                    "none@1";
+            <https://w3id.org/ifctolbd/manifest#geometryArtifactStoreVersion>
+                    "1";
+            <https://w3id.org/ifctolbd/manifest#geometryProvider>
+                    "none";
+            <https://w3id.org/ifctolbd/manifest#geometryProviderVersion>
+                    "1";
+            <https://w3id.org/ifctolbd/manifest#hasNamedGraph>
+                    <urn:ifctolbd:conversion:76c314dbb7fa618f3fe1270fd036efda064fc87f3e7dde194aa3b1cea31427fe:graph:property> , <urn:ifctolbd:conversion:76c314dbb7fa618f3fe1270fd036efda064fc87f3e7dde194aa3b1cea31427fe:graph:product> , <urn:ifctolbd:conversion:76c314dbb7fa618f3fe1270fd036efda064fc87f3e7dde194aa3b1cea31427fe:graph:external-link-report> , <urn:ifctolbd:conversion:76c314dbb7fa618f3fe1270fd036efda064fc87f3e7dde194aa3b1cea31427fe:graph:identity-report> , <urn:ifctolbd:conversion:76c314dbb7fa618f3fe1270fd036efda064fc87f3e7dde194aa3b1cea31427fe:graph:external-links> , <urn:ifctolbd:conversion:76c314dbb7fa618f3fe1270fd036efda064fc87f3e7dde194aa3b1cea31427fe:graph:manifest> , <urn:ifctolbd:conversion:76c314dbb7fa618f3fe1270fd036efda064fc87f3e7dde194aa3b1cea31427fe:graph:validation>;
+            <https://w3id.org/ifctolbd/manifest#identifierPolicy>
+                    "EXISTING";
+            <https://w3id.org/ifctolbd/manifest#ifcSchema>
+                    "IFC4x3_RC1";
+            <https://w3id.org/ifctolbd/manifest#ontologyConfiguration>
+                    "ifc-schema@source|product@1:true|ifc-bsdd@IFC4X3_ADD2";
+            <https://w3id.org/ifctolbd/manifest#profile>
+                    "core";
+            <https://w3id.org/ifctolbd/manifest#requestConfiguration>
+                    "26:format=ifctolbd-request-v241:baseUri=https://example.com/qto-baseline/12:profile=core42:modules=|bot-topology@1|product-ontology@119:uriPolicy=legacy-v123:geometryProvider=none@120:artifactStore=none@115:resolver=none@164:ontologies=ifc-schema@source|product@1:true|ifc-bsdd@IFC4X3_ADD2122:properties=true,false,false,false,false,false,false,false,false,false,true,true,false,true,false,false,DEFAULT,false,false";
+            <https://w3id.org/ifctolbd/manifest#requestFingerprint>
+                    "3d86e5039a60b78784059d7fbbd523511ffb70f47f027222b580e3eccd8efb66";
+            <https://w3id.org/ifctolbd/manifest#semanticAuditErrorCount>
+                    "0"^^xsd:long;
+            <https://w3id.org/ifctolbd/manifest#semanticAuditStatus>
+                    "clean";
+            <https://w3id.org/ifctolbd/manifest#semanticAuditWarningCount>
+                    "0"^^xsd:long;
+            <https://w3id.org/ifctolbd/manifest#sourceChecksum>
+                    "fef756b4cfc6ee89d12da48ddbcd797f11edda7feb5c7e0216ab2dfe39954283";
+            <https://w3id.org/ifctolbd/manifest#uriPolicy>
+                    "legacy-v1";
+            <https://w3id.org/ifctolbd/manifest#uriPolicyConfiguration>
+                    "legacy-v1";
+            <https://w3id.org/ifctolbd/manifest#usesModule>
+                    <urn:ifctolbd:module:product-ontology:1> , <urn:ifctolbd:module:bot-topology:1>;
+            <https://w3id.org/ifctolbd/manifest#validationStatus>
+                    "not-run" .
+    
+    <urn:ifctolbd:module:product-ontology:1>
+            rdf:type  <https://w3id.org/ifctolbd/manifest#Module>;
+            <https://w3id.org/ifctolbd/manifest#moduleId>
+                    "product-ontology";
+            <https://w3id.org/ifctolbd/manifest#moduleVersion>
+                    "1" .
+    
+    <urn:sha256:fef756b4cfc6ee89d12da48ddbcd797f11edda7feb5c7e0216ab2dfe39954283>
+            rdf:type  <http://www.w3.org/ns/prov#Entity> .
+    
+    <urn:ifctolbd:module:bot-topology:1>
+            rdf:type  <https://w3id.org/ifctolbd/manifest#Module>;
+            <https://w3id.org/ifctolbd/manifest#moduleId>
+                    "bot-topology";
+            <https://w3id.org/ifctolbd/manifest#moduleVersion>
+                    "1" .
+}

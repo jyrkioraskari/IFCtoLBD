@@ -33,6 +33,11 @@ For typed space and zone analysis and per-area RDF output, see the
 [spatial export Java API](spatial-export.md#java-api). It uses
 `SpatialAreaAnalysis` and `SpatialGraphExporter` independently of JavaFX.
 
+For source-development quantity extraction, readiness, comparison and a
+declared-only material subtotal, see the [opt-in QTO Java guide](quantity-takeoff.md).
+Its sidecar API does not change ordinary conversion. The guide distinguishes
+provisional measurements from accepted totals.
+
 ## Convert, query, and save
 
 Save this as `ConvertModel.java` in your application’s Java source directory.

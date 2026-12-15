@@ -1,0 +1,13 @@
+PREFIX qto: <https://w3id.org/ifctolbd/qto/1.0#>
+
+SELECT ?subject ?profile ?code ?severity ?effect ?evidence
+WHERE {
+  ?finding a qto:Finding ;
+      qto:subject ?subject ;
+      qto:profile ?profile ;
+      qto:diagnosticCode ?code ;
+      qto:severity ?severity ;
+      qto:effectOnTotal ?effect .
+  OPTIONAL { ?finding qto:evidence ?evidence }
+}
+ORDER BY ?subject ?code ?evidence
